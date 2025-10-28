@@ -2,14 +2,26 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { handleError } from "../../Toast";
 
 const getApiBaseUrl = () => {
-  const envBase = (import.meta?.env?.VITE_API_URL || "").toString().trim();
-  if (envBase) return envBase.replace(/\/+$/, "");
+  // Prefer explicit environment variable. If it is a host without the
+  // expected `/api/v1` prefix (common when people set only the origin),
+  // append `/api/v1` so existing endpoints (which use paths like
+  // `/users/admin/users`) target the correct backend paths.
+  let envBase = (import.meta?.env?.VITE_API_URL || "").toString().trim();
+  if (envBase) {
+    envBase = envBase.replace(/\/+$/, "");
+    if (!/\/api\/v1$/i.test(envBase)) {
+      envBase = `${envBase}/api/v1`;
+    }
+    return envBase.replace(/\/+$/, "");
+  }
+
   if (typeof window !== "undefined") {
     const guess = (
       window.__API_BASE__ || `${window.location.origin}/api/v1`
     ).toString();
     return guess.replace(/\/+$/, "");
   }
+
   // Node/SSR fallback: relative path so host can proxy /api/v1
   return "/api/v1";
 };
