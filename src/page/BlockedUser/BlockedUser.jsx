@@ -120,7 +120,7 @@ const Users = () => {
     {
       key: "11",
       no: 11,
-      userName: "Ethan Wilson",
+      userName: "Ethana Wilson",
       phoneNumber: "999-000-1111",
       joinedDate: "2023-11-07",
       email: "ethanwilson@email.com",
