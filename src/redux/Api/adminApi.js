@@ -46,6 +46,27 @@ export const adminApi = baseApi.injectEndpoints({
         body,
       }),
     }),
+    forgotPassword: builder.mutation({
+      query: (body) => ({
+        url: "/admin/forgot-password",
+        method: "POST",
+        body,
+      }),
+    }),
+    verifyResetOtp: builder.mutation({
+      query: (body) => ({
+        url: "/admin/verify-reset-otp",
+        method: "POST",
+        body,
+      }),
+    }),
+    resetPassword: builder.mutation({
+      query: (body) => ({
+        url: "/admin/reset-password",
+        method: "POST",
+        body,
+      }),
+    }),
     deleteAdmin: builder.mutation({
       query: (id) => ({
         url: `/admin/${id}`,
@@ -62,6 +83,8 @@ export const {
   useGetAdminMeQuery,
   useUpdateAdminMeMutation,
   useUpdateAdminMutation,
+  useForgotPasswordMutation,
+  useVerifyResetOtpMutation,
+  useResetPasswordMutation,
   useDeleteAdminMutation,
 } = adminApi;
-

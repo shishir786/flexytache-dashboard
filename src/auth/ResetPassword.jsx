@@ -1,21 +1,53 @@
 import "antd/dist/reset.css";
 import { useState } from "react";
 import { IoEyeOffOutline, IoEyeOutline } from "react-icons/io5";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import LoginLogo from "../assets/header/logo.png";
+import { useResetPasswordMutation } from "../redux/Api/adminApi";
+import { toast } from "react-toastify";
+import { useSelector, useDispatch } from "react-redux";
+import { clearResetToken } from "../redux/slices/resetPasswordSlice";
 
 const ResetPassword = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
-    email: "",
-    password: "",
+    newPassword: "",
+    confirmPassword: "",
   });
+  const navigate = useNavigate();
+  const [resetPassword, { isLoading }] = useResetPasswordMutation();
+  const dispatch = useDispatch();
+  const resetToken = useSelector((state) => state.resetPassword.resetToken);
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
       [name]: value,
     }));
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const { newPassword, confirmPassword } = formData;
+    if (!newPassword || !confirmPassword) {
+      toast.error("Please fill out both fields");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
+    try {
+      const res = await resetPassword({ resetToken, newPassword, confirmPassword }).unwrap();
+      if (res?.success) {
+        toast.success(res?.message || res?.data?.message || "Password reset successful");
+        dispatch(clearResetToken());
+        navigate("/login");
+      } else {
+        toast.error(res?.message || "Failed to reset password");
+      }
+    } catch (error) {
+      toast.error(error?.data?.message || error?.message || "Failed to reset password");
+    }
   };
   return (
     <div className="flex justify-center items-center min-h-screen bg-white p-3 md:p-5">
@@ -27,7 +59,7 @@ const ResetPassword = () => {
           </h2>
         </div>
         <div className="max-w-sm md:max-w-xl items-center mx-auto mt-5">
-          <form className="space-y-5">
+          <form className="space-y-5" onSubmit={handleSubmit}>
             <h1 className="text-3xl text-start font-medium text-[#001C54]">
               Set new password
             </h1>
@@ -39,12 +71,13 @@ const ResetPassword = () => {
               <div className="w-full relative">
                 <input
                   type={showPassword ? "text" : "password"}
-                  name="password"
-                  value={formData.password}
+                  name="newPassword"
+                  value={formData.newPassword}
                   onChange={handleChange}
                   placeholder="**********"
                   className="w-full px-5 py-3 bg-white text-gray-600 border-2 border-[#001C54] rounded-md outline-none mt-5 placeholder:text-gray-600"
                   required
+                  disabled={isLoading}
                 />
                 <button
                   type="button"
@@ -66,12 +99,13 @@ const ResetPassword = () => {
               <div className="w-full relative">
                 <input
                   type={showPassword ? "text" : "password"}
-                  name="password"
-                  value={formData.password}
+                  name="confirmPassword"
+                  value={formData.confirmPassword}
                   onChange={handleChange}
                   placeholder="**********"
                   className="w-full px-5 py-3 bg-white text-gray-600 border-2 border-[#001C54] rounded-md outline-none mt-5 placeholder:text-gray-600"
                   required
+                  disabled={isLoading}
                 />
                 <button
                   type="button"
@@ -86,17 +120,15 @@ const ResetPassword = () => {
                 </button>
               </div>
             </div>
-
-            <Link to="/login">
-              <div className="flex justify-center items-center text-white">
-                <button
-                  type="submit"
-                  className="w-full bg-[#6033E4] font-semibold py-3 px-6 rounded-lg shadow-lg cursor-pointer mt-5"
-                >
-                  Save Password
-                </button>
-              </div>
-            </Link>
+            <div className="flex justify-center items-center text-white">
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="w-full bg-[#6033E4] font-semibold py-3 px-6 rounded-lg shadow-lg cursor-pointer mt-5 disabled:opacity-70"
+              >
+                {isLoading ? "Saving..." : "Save Password"}
+              </button>
+            </div>
           </form>
         </div>
       </div>
