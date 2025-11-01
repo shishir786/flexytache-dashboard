@@ -1,0 +1,115 @@
+.language-switcher {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  outline: none;
+}
+
+.language-switcher__track {
+  position: relative;
+  width: 80px;
+  height: 36px;
+  background: #cbbbe3;
+  border-radius: 18px;
+  border: 2px solid #a47aed;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px;
+  transition: all 0.3s ease;
+}
+
+.language-switcher__slider {
+  position: absolute;
+  width: 36px;
+  height: 32px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+}
+
+.language-switcher__slider.english {
+  left: 2px;
+  background: #fbbf24; /* Yellow background for EN */
+}
+
+.language-switcher__slider.french {
+  left: 40px;
+  background: #fbbf24; /* Yellow background for FR */
+}
+
+.language-switcher__active-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b21a8; /* Purple text */
+  letter-spacing: 0.5px;
+}
+
+.language-switcher__label {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+  z-index: 1;
+  width: 36px;
+  text-align: center;
+}
+
+.language-switcher__label.left {
+  left: 8px;
+}
+
+.language-switcher__label.right {
+  right: 8px;
+}
+
+.language-switcher__label.active {
+  color: transparent; /* Hide the label when it's active (covered by slider) */
+}
+
+.language-switcher__label.inactive {
+  color: #6b7280; /* Gray color for inactive label */
+}
+
+/* Hover effects */
+.language-switcher:hover .language-switcher__track {
+  border-color: #d1d5db;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.language-switcher:hover .language-switcher__slider {
+  transform: scale(1.05);
+}
+
+/* Focus styles for accessibility */
+.language-switcher:focus .language-switcher__track {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .language-switcher__track {
+    width: 70px;
+    height: 32px;
+  }
+  
+  .language-switcher__slider {
+    width: 32px;
+    height: 28px;
+  }
+  
+  .language-switcher__slider.french {
+    left: 34px;
+  }
+  
+  .language-switcher__active-text,
+  .language-switcher__label {
+    font-size: 11px;
+  }
+}

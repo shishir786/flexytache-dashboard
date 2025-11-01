@@ -14,17 +14,21 @@ const DashboardLayout = () => {
           <SideBar />
         </div>
       )}
-      
+
       {/* Mobile/Tablet sidebar overlay */}
-      <div className={`${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} md:hidden 
+      <div
+        className={`${
+          sidebarOpen ? "translate-x-0" : "-translate-x-full"
+        } md:hidden 
         fixed top-0 left-0 bottom-0 w-80 bg-[#FEFEFE] overflow-auto 
-        transform transition-transform duration-300 ease-in-out z-[60] no-scrollbar`}>
+        transform transition-transform duration-300 ease-in-out z-[60] no-scrollbar`}
+      >
         <SideBar />
       </div>
 
       {/* Overlay for iPad/mobile when sidebar is open */}
       {sidebarOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-black bg-opacity-50 z-[55] md:hidden"
           onClick={() => setSidebarOpen(false)}
         />
@@ -46,5 +50,3 @@ const DashboardLayout = () => {
 };
 
 export default DashboardLayout;
-
-

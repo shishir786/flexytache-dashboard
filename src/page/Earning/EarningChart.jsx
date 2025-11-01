@@ -1,7 +1,9 @@
 import React from "react";
 import { useGetMonthlyAdminAnalyticsQuery } from "../../redux/Api/transactionsApi";
+import { useTranslation } from "../../i18n";
 
 export default function EarningChart({ year }) {
+  const { t } = useTranslation();
   const { data, isLoading } = useGetMonthlyAdminAnalyticsQuery({ year });
 
   const monthly = Array.isArray(data?.monthlyData) ? data.monthlyData : [];
@@ -45,7 +47,7 @@ export default function EarningChart({ year }) {
   return (
     <div className="bg-white rounded-b-lg shadow-sm border border-t-0 border-[#E2E8F0] p-4">
       <h3 className="text-[#0D2357] text-lg font-semibold mb-3">
-        Yearly Revenue ({year})
+        {t('earning.chart.yearlyRevenue', { year })}
       </h3>
       {isLoading ? (
         <div className="w-full h-80 animate-pulse bg-gradient-to-r from-gray-100 via-gray-200 to-gray-100 rounded-xl" />
@@ -262,7 +264,7 @@ export default function EarningChart({ year }) {
                 fill="#6b7280"
                 textAnchor="middle"
               >
-                Revenue
+                {t('earning.chart.revenue')}
               </text>
               <text
                 x={W - M.right + 45}
@@ -272,7 +274,7 @@ export default function EarningChart({ year }) {
                 fill="#6b7280"
                 textAnchor="middle"
               >
-                Transactions
+                {t('earning.chart.transactions')}
               </text>
 
               {/* Legend */}
@@ -296,11 +298,11 @@ export default function EarningChart({ year }) {
                   rx="2"
                 />
                 <text x="40" y="23" fontSize="13" fontWeight="600" fill="#374151">
-                  Revenue
+                  {t('earning.chart.revenue')}
                 </text>
                 <circle cx="145" cy="20" r="5" fill="#10b981" />
                 <text x="157" y="23" fontSize="13" fontWeight="600" fill="#374151">
-                  Transactions
+                  {t('earning.chart.transactions')}
                 </text>
               </g>
             </svg>

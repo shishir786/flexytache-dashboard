@@ -2,21 +2,15 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { handleError } from "../../Toast";
 
 const getApiBaseUrl = () => {
-  let envBase = (import.meta?.env?.VITE_API_URL || "").toString().trim();
-  if (envBase) {
-    envBase = envBase.replace(/\/+$/, "");
-    if (!/\/api\/v1$/i.test(envBase)) {
-      envBase = `${envBase}/api/v1`;
-    }
-    return envBase.replace(/\/+$/, "");
+  const envBase = (import.meta?.env?.VITE_API_URL || "").toString().trim();
+  if (envBase) return envBase.replace(/\/+$/, "");
+  if (typeof window !== "undefined") {
+    const guess = (
+      window.__API_BASE__ || `${window.location.origin}/api/v1`
+    ).toString();
+    return guess.replace(/\/+$/, "");
   }
-
-  if (typeof console !== "undefined") {
-    console.error(
-      "VITE_API_URL is not set at build time. Please set VITE_API_URL to the backend origin (e.g. https://dalilarehan-backend.onrender.com)."
-    );
-  }
-
+  // Node/SSR fallback: relative path so host can proxy /api/v1
   return "/api/v1";
 };
 

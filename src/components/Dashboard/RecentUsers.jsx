@@ -4,12 +4,17 @@ import { FaEye } from "react-icons/fa";
 import { MdBlockFlipped } from "react-icons/md";
 import { useCurrentUserQuery } from "../../redux/Api/userApi";
 import { useGetAdminUsersQuery } from "../../redux/Api/userApi";
+import { useTranslation } from "../../i18n";
 
 const RecentUsers = () => {
+  const { t } = useTranslation();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
   const { data: currentUser } = useCurrentUserQuery();
-  const { data: adminUsers = [], isLoading } = useGetAdminUsersQuery({ page: 1, limit: 5 });
+  const { data: adminUsers = [], isLoading } = useGetAdminUsersQuery({
+    page: 1,
+    limit: 5,
+  });
   const handleOk = () => {
     setIsModalOpen(false);
   };
@@ -40,18 +45,25 @@ const RecentUsers = () => {
     return `${origin}${p.startsWith("/") ? p : "/" + p}`;
   };
 
-  
-
-  const apiRows = (Array.isArray(adminUsers) ? adminUsers : []).map((u, idx) => ({
-    key: u._id || `api-${idx}`,
-    sId: (u._id || "").slice(-6) || `U${idx + 1}`,
-    fullName: u.fullname || `${u.firstName || ""} ${u.lastName || ""}`.trim() || "User",
-    email: u.email || "",
-    phoneNo: u.mobile || u.contactNumber || "",
-    userType: u.role || u.adminLevel || "User",
-    joinedDate: u.createdAt || new Date().toISOString(),
-    imageUrl: u.avatar ? getImgSrc(u.avatar) : (u.profileImage ? getImgSrc(u.profileImage) : ""),
-  }));
+  const apiRows = (Array.isArray(adminUsers) ? adminUsers : []).map(
+    (u, idx) => ({
+      key: u._id || `api-${idx}`,
+      sId: (u._id || "").slice(-6) || `U${idx + 1}`,
+      fullName:
+        u.fullname ||
+        `${u.firstName || ""} ${u.lastName || ""}`.trim() ||
+        "User",
+      email: u.email || "",
+      phoneNo: u.mobile || u.contactNumber || "",
+      userType: u.role || u.adminLevel || "User",
+      joinedDate: u.createdAt || new Date().toISOString(),
+      imageUrl: u.avatar
+        ? getImgSrc(u.avatar)
+        : u.profileImage
+        ? getImgSrc(u.profileImage)
+        : "",
+    })
+  );
 
   const filteredApiRows = apiRows.filter((row) => {
     if (!currentUser) return true;
@@ -63,9 +75,9 @@ const RecentUsers = () => {
   const dataSource = filteredApiRows;
 
   const columns = [
-    { title: "S.ID", dataIndex: "sId", key: "sId" },
+    { title: t("recentUsers.sId"), dataIndex: "sId", key: "sId" },
     {
-      title: "Full Name",
+      title: t("recentUsers.fullName"),
       key: "fullName",
       render: (_, record) => (
         <div className="flex items-center gap-3">
@@ -83,17 +95,21 @@ const RecentUsers = () => {
         </div>
       ),
     },
-    { title: "Email", dataIndex: "email", key: "email" },
-    { title: "Phone No", dataIndex: "phoneNo", key: "phoneNo" },
-    { title: "User Type", dataIndex: "userType", key: "userType" },
+    { title: t("recentUsers.email"), dataIndex: "email", key: "email" },
+    { title: t("recentUsers.phoneNo"), dataIndex: "phoneNo", key: "phoneNo" },
     {
-      title: "Joined Date",
+      title: t("recentUsers.userType"),
+      dataIndex: "userType",
+      key: "userType",
+    },
+    {
+      title: t("recentUsers.joinedDate"),
       dataIndex: "joinedDate",
       key: "joinedDate",
       render: (date) => new Date(date).toLocaleDateString("en-US"),
     },
     {
-      title: "Action",
+      title: t("recentUsers.action"),
       key: "action",
       render: (_, record) => (
         <div className="flex items-center gap-2">
@@ -175,32 +191,33 @@ const RecentUsers = () => {
                 {selectedUser.fullName}
               </h2>
               <p>
-                <strong>Email:</strong> {selectedUser.email}
+                <strong>{t("recentUsers.email")}:</strong> {selectedUser.email}
               </p>
               <p>
-                <strong>Phone:</strong> {selectedUser.phoneNo}
+                <strong>{t("recentUsers.phone")}:</strong>{" "}
+                {selectedUser.phoneNo}
               </p>
               <p>
-                <strong>User ID:</strong> {selectedUser.key}
+                <strong>{t("recentUsers.userId")}:</strong> {selectedUser.key}
               </p>
               <button
                 onClick={handleOk}
                 className="mt-5 bg-[#6033E4] text-white font-semibold w-full py-2 rounded transition duration-200"
               >
-                Close
+                {t("recentUsers.close")}
               </button>
             </div>
           ) : (
             <div className="p-5 text-center">
               <h1 className="text-4xl text-[#0D0D0D]">
-                Are you sure you want to block?
+                {t("recentUsers.blockConfirmTitle")}
               </h1>
               <div className="text-center py-5">
                 <button
                   onClick={handleOk}
                   className="bg-[#6033E4] text-white font-semibold w-full py-2 rounded transition duration-200"
                 >
-                  Yes, Block
+                  {t("recentUsers.yesBlock")}
                 </button>
               </div>
               <div className="text-center pb-5">

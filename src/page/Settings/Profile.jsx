@@ -1,10 +1,15 @@
 import { Edit } from "lucide-react";
 import { useMemo, useState } from "react";
 import EditProfile from "./EditProfile";
-import { useGetAdminMeQuery, useUpdateAdminMeMutation } from "../../redux/Api/adminApi";
+import {
+  useGetAdminMeQuery,
+  useUpdateAdminMeMutation,
+} from "../../redux/Api/adminApi";
 import { message } from "antd";
+import { useTranslation } from "../../i18n/useTranslation";
 
 function ProfilePage() {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("editProfile");
   const { data: me } = useGetAdminMeQuery();
   const [updateAdminMe, { isLoading: uploading }] = useUpdateAdminMeMutation();
@@ -13,14 +18,23 @@ function ProfilePage() {
   const getImgSrc = (p) => {
     if (!p || typeof p !== "string") return "";
     if (/^https?:\/\//i.test(p)) return p;
-    const apiBase = (import.meta?.env?.VITE_API_URL) || "https://dalilarehan-backend.onrender.com/api/v1";
+    const apiBase =
+      import.meta?.env?.VITE_API_URL ||
+      "https://dalilarehan-backend.onrender.com/api/v1";
     let origin = "";
-    try { origin = new URL(apiBase).origin; } catch (_) { origin = typeof window !== "undefined" ? window.location.origin : ""; }
+    try {
+      origin = new URL(apiBase).origin;
+    } catch (_) {
+      origin = typeof window !== "undefined" ? window.location.origin : "";
+    }
     return `${origin}${p.startsWith("/") ? p : "/" + p}`;
   };
 
   const avatarSrc = useMemo(() => {
-    if (me?.profileImage) return `${getImgSrc(me.profileImage)}${imgVersion ? `?v=${imgVersion}` : ""}`;
+    if (me?.profileImage)
+      return `${getImgSrc(me.profileImage)}${
+        imgVersion ? `?v=${imgVersion}` : ""
+      }`;
     return "https://avatar.iran.liara.run/public/44";
   }, [me, imgVersion]);
 
@@ -31,10 +45,13 @@ function ProfilePage() {
       const fd = new FormData();
       fd.append("profileImage", file);
       await updateAdminMe(fd).unwrap();
-      message.success("Profile image updated");
+      message.success(t("settings.profile.imageUpdateSuccess"));
       setImgVersion(Date.now());
     } catch (err) {
-      const apiMsg = err?.data?.message || err?.error || "Failed to update image";
+      const apiMsg =
+        err?.data?.message ||
+        err?.error ||
+        t("settings.profile.imageUpdateFailed");
       message.error(apiMsg);
     } finally {
       e.target.value = "";
@@ -45,7 +62,7 @@ function ProfilePage() {
     <div className="bg-white shadow-lg rounded-2xl w-[98%] min-h-[50vh] overflow-hidden border mx-5 max-md:mx-3 mt-3">
       <div className="bg-[#6033E4] px-6 max-md:px-4 py-3">
         <h2 className="text-white text-2xl max-md:text-xl font-bold">
-          Profile
+          {t("settings.profile.title")}
         </h2>
       </div>
       <div className="px-3 max-md:px-2">
@@ -64,7 +81,13 @@ function ProfilePage() {
                   <label htmlFor="profilePicUpload" className="cursor-pointer">
                     <Edit className="text-[#FF914C] max-md:w-4 max-md:h-4" />
                   </label>
-                  <input type="file" id="profilePicUpload" className="hidden" accept="image/*" onChange={handleProfilePicChange} />
+                  <input
+                    type="file"
+                    id="profilePicUpload"
+                    className="hidden"
+                    accept="image/*"
+                    onChange={handleProfilePicChange}
+                  />
                 </div>
               </div>
             </div>
@@ -83,7 +106,7 @@ function ProfilePage() {
                   : "text-[#6A6D76]"
               }`}
             >
-              Edit Profile
+              {t("settings.profile.editProfile")}
             </p>
           </div>
 

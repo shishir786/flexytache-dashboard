@@ -3,8 +3,10 @@ import PageHeading from "../../shared/PageHeading";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
 import Modal from "antd/es/modal/Modal";
 import { useCreateServiceCategoryMutation, useGetServiceCategoriesQuery, useUpdateServiceCategoryMutation, useDeleteServiceCategoryMutation } from "../../redux/Api/categoryApi";
+import { useTranslation } from "../../i18n";
 
 export default function Category() {
+  const { t } = useTranslation();
   const [tableData, setTableData] = useState([]);
   const { data: categories = [], isLoading, error } = useGetServiceCategoriesQuery();
   const [createCategory, { isLoading: isCreating }] = useCreateServiceCategoryMutation();
@@ -154,12 +156,12 @@ export default function Category() {
     <div>
       {/* Header */}
       <div className="rounded-t-lg mt-5 bg-[#6033E4] text-white py-3 flex flex-col md:flex-row justify-between items-start md:items-center mx-5 px-5 gap-4">
-        <PageHeading title="Category" />
+        <PageHeading title={t('category.title')} />
         <button
           className="bg-white text-[#6033E4] py-2 px-6 rounded-md hover:bg-gray-100"
           onClick={() => setAddModalOpen(true)}
         >
-          + Add Category
+          {t('category.addCategory')}
         </button>
       </div>
 
@@ -168,10 +170,10 @@ export default function Category() {
         <table className="min-w-full divide-y divide-gray-200">
           <thead>
             <tr className="text-xs text-[#6033E4] font-semibold uppercase text-left">
-              <th className="py-3 px-2">S.ID</th>
-              <th className="py-3 px-2">Category Name</th>
-              <th className="py-3 px-2">Category Image/Icon</th>
-              <th className="py-3 px-2 text-right">Action</th>
+              <th className="py-3 px-2">{t('category.table.sId')}</th>
+              <th className="py-3 px-2">{t('category.table.categoryName')}</th>
+              <th className="py-3 px-2">{t('category.table.categoryImage')}</th>
+              <th className="py-3 px-2 text-right">{t('category.table.action')}</th>
             </tr>
           </thead>
           <tbody>
@@ -216,8 +218,8 @@ export default function Category() {
         {/* Pagination */}
         <div className="flex items-center justify-between px-4 py-2 text-xs text-[#6033E4] mt-2">
           <span>
-            SHOWING {(page - 1) * pageSize + 1}-
-            {Math.min(page * pageSize, total)} OF {total}
+            {t('category.pagination.showing')} {(page - 1) * pageSize + 1}-
+            {Math.min(page * pageSize, total)} {t('category.pagination.of')} {total}
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -278,20 +280,20 @@ export default function Category() {
       >
         <div className="p-8 flex flex-col items-center">
           <div className="text-xl font-bold text-center mb-8 text-[#18181B]">
-            Do you want to Remove this Category?
+            {t('category.deleteModal.title')}
           </div>
           <div className="flex gap-4 w-full justify-center">
             <button
               onClick={() => setDeleteModalOpen(false)}
               className="flex-1 border-2 border-[#6033E4] text-[#6033E4] py-2 rounded font-medium hover:bg-gray-50"
             >
-              Cancel
+              {t('category.deleteModal.cancel')}
             </button>
             <button
               onClick={handleDeleteConfirm}
               className="flex-1 bg-[#ff5c5c] text-white py-2 rounded font-medium hover:bg-[#e53e3e]"
             >
-              Yes, Confirm
+              {t('category.deleteModal.confirm')}
             </button>
           </div>
         </div>
@@ -308,18 +310,18 @@ export default function Category() {
       >
         <div className="p-4">
           <div className="mb-4">
-            <label className="block font-semibold mb-2">Service Type</label>
+            <label className="block font-semibold mb-2">{t('category.addModal.serviceType')}</label>
             <input
               type="text"
               className="w-full border-2 border-[#ede7f6] rounded px-3 py-2 focus:outline-none focus:border-[#6033E4]"
               value={addName}
               onChange={(e) => setAddName(e.target.value)}
-              placeholder="Category name"
+              placeholder={t('category.addModal.placeholders.categoryName')}
             />
           </div>
           <div className="mb-4">
             <label className="block font-semibold mb-2">
-              Category Image/Icon
+              {t('category.addModal.categoryImage')}
             </label>
             <div
               className="w-full h-32 border-2 border-[#ede7f6] rounded flex flex-col items-center justify-center cursor-pointer bg-gray-50"
@@ -332,7 +334,7 @@ export default function Category() {
                   className="w-16 h-16 object-contain mb-2"
                 />
               ) : (
-                <span className="text-gray-400">Upload Image</span>
+                <span className="text-gray-400">{t('category.addModal.uploadImage')}</span>
               )}
               <input
                 id="add-cat-img"
@@ -343,13 +345,13 @@ export default function Category() {
               />
             </div>
             <div className="mb-4">  
-              <label className="block font-semibold mb-2">Sort Order</label>
+              <label className="block font-semibold mb-2">{t('category.addModal.sortOrder')}</label>
               <input
                 type="number"
                 className="w-full border-2 border-[#ede7f6] rounded px-3 py-2 focus:outline-none focus:border-[#6033E4]"
                 value={addSortOrder}
                 onChange={(e) => setAddSortOrder(e.target.value)}
-                placeholder="Sort order"
+                placeholder={t('category.addModal.placeholders.sortOrder')}
               />
             </div>
           </div>
@@ -358,14 +360,14 @@ export default function Category() {
               onClick={() => setAddModalOpen(false)}
               className="flex-1 border-2 border-[#6033E4] text-[#6033E4] py-2 rounded font-medium hover:bg-gray-50"
             >
-              Cancel
+              {t('category.addModal.cancel')}
             </button>
             <button
               className="flex-1 bg-[#2d0563] text-white py-2 rounded font-medium hover:bg-[#6033E4] disabled:opacity-60"
               onClick={handleAddCategory}
               disabled={isCreating}
             >
-              Save
+              {t('category.addModal.save')}
             </button>
           </div>
         </div>
@@ -382,18 +384,18 @@ export default function Category() {
       >
         <div className="p-4">
           <div className="mb-4">
-            <label className="block font-semibold mb-2">Service Type</label>
+            <label className="block font-semibold mb-2">{t('category.editModal.serviceType')}</label>
             <input
               type="text"
               className="w-full border-2 border-[#ede7f6] rounded px-3 py-2 focus:outline-none focus:border-[#6033E4]"
               value={editName}
               onChange={(e) => setEditName(e.target.value)}
-              placeholder="Category name"
+              placeholder={t('category.editModal.placeholders.categoryName')}
             />
           </div>
           <div className="mb-4">
             <label className="block font-semibold mb-2">
-              Category Image/Icon
+              {t('category.editModal.categoryImage')}
             </label>
             <div
               className="w-full h-32 border-2 border-[#ede7f6] rounded flex flex-col items-center justify-center cursor-pointer bg-gray-50"
@@ -406,7 +408,7 @@ export default function Category() {
                   className="w-16 h-16 object-contain mb-2"
                 />
               ) : (
-                <span className="text-gray-400">Upload Image</span>
+                <span className="text-gray-400">{t('category.editModal.uploadImage')}</span>
               )}
               <input
                 id="edit-cat-img"
@@ -426,13 +428,13 @@ export default function Category() {
             </div>
           </div>
           <div className="mb-4">
-            <label className="block font-semibold mb-2">Sort Order</label>
+            <label className="block font-semibold mb-2">{t('category.editModal.sortOrder')}</label>
             <input
               type="number"
               className="w-full border-2 border-[#ede7f6] rounded px-3 py-2 focus:outline-none focus:border-[#6033E4]"
               value={editSortOrder}
               onChange={(e) => setEditSortOrder(e.target.value)}
-              placeholder="Sort order"
+              placeholder={t('category.editModal.placeholders.sortOrder')}
             />
           </div>
           <div className="flex gap-3 mt-6">
@@ -440,14 +442,14 @@ export default function Category() {
               onClick={() => setEditModalOpen(false)}
               className="flex-1 border-2 border-[#6033E4] text-[#6033E4] py-2 rounded font-medium hover:bg-gray-50"
             >
-              Cancel
+              {t('category.editModal.cancel')}
             </button>
             <button
               className="flex-1 bg-[#2d0563] text-white py-2 rounded font-medium hover:bg-[#6033E4] disabled:opacity-60"
               onClick={handleEditConfirm}
               disabled={isUpdating}
             >
-              Save
+              {t('category.editModal.save')}
             </button>
           </div>
         </div>

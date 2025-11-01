@@ -1,10 +1,14 @@
-import { RxCross2 } from "react-icons/rx";
 import { useEffect, useMemo, useState } from "react";
 import { useGetAdminNotificationsQuery } from "../../redux/Api/notificationApi";
+import { useTranslation } from "../../i18n";
 
 const Notification = () => {
+  const { t } = useTranslation();
   const [list, setList] = useState([]);
-  const { data, isLoading } = useGetAdminNotificationsQuery({ page: 1, limit: 20 });
+  const { data, isLoading } = useGetAdminNotificationsQuery({
+    page: 1,
+    limit: 20,
+  });
 
   const items = useMemo(() => {
     const arr = Array.isArray(data?.items)
@@ -18,7 +22,9 @@ const Notification = () => {
       const user = n?.relatedData?.userId || {};
       const title = n?.title || "";
       const message = n?.message || "";
-      const createdAt = n?.createdAt ? new Date(n.createdAt).toLocaleString() : "";
+      const createdAt = n?.createdAt
+        ? new Date(n.createdAt).toLocaleString()
+        : "";
       const avatar = `https://avatar.iran.liara.run/username?username=${encodeURIComponent(
         user.fullname || user.email || "User"
       )}`;
@@ -46,7 +52,10 @@ const Notification = () => {
       {isLoading && (
         <div className="space-y-2">
           {[...Array(6)].map((_, i) => (
-            <div key={`sk-${i}`} className="p-3 bg-white border rounded-lg shadow-sm animate-pulse">
+            <div
+              key={`sk-${i}`}
+              className="p-3 bg-white border rounded-lg shadow-sm animate-pulse"
+            >
               <div className="flex gap-10 items-center">
                 <div className="w-10 h-10 rounded-full bg-gray-200" />
                 <div className="flex-1">
@@ -59,34 +68,38 @@ const Notification = () => {
         </div>
       )}
 
-      {!isLoading && (list.length > 0 ? (
-        list.map((notification) => (
-          <div
-            key={notification.id}
-            className="relative p-3 bg-white border rounded-lg mb-0.5 shadow-sm"
-          >
-        
-            <div className="flex gap-10">
-              <img
-                src={notification.avatar}
-                alt="Avatar"
-                className="w-10 h-10 rounded-full object-cover"
-              />
-              <div className="flex-1">
-                <h3 className="font-semibold text-gray-900">{notification.title}</h3>
-                <p className="text-gray-600 text-sm mt-1">
-                  {notification.message}
-                </p>
-                {notification.createdAt && (
-                  <p className="text-gray-400 text-xs mt-1">{notification.createdAt}</p>
-                )}
+      {!isLoading &&
+        (list.length > 0 ? (
+          list.map((notification) => (
+            <div
+              key={notification.id}
+              className="relative p-3 bg-white border rounded-lg mb-0.5 shadow-sm"
+            >
+              <div className="flex gap-10">
+                <img
+                  src={notification.avatar}
+                  alt="Avatar"
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+                <div className="flex-1">
+                  <h3 className="font-semibold text-gray-900">
+                    {notification.title}
+                  </h3>
+                  <p className="text-gray-600 text-sm mt-1">
+                    {notification.message}
+                  </p>
+                  {notification.createdAt && (
+                    <p className="text-gray-400 text-xs mt-1">
+                      {notification.createdAt}
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        ))
-      ) : (
-        <div className="text-gray-500 text-center">No notifications</div>
-      ))}
+          ))
+        ) : (
+          <div className="text-gray-500 text-center">{t('notification.noNotifications')}</div>
+        ))}
     </div>
   );
 };

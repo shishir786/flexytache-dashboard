@@ -11,8 +11,10 @@ import {
 } from "../../redux/Api/payoutApi";
 import PageHeading from "../../shared/PageHeading";
 import { handleError, handleSuccess } from "../../Toast";
+import { useTranslation } from "../../i18n";
 
 export default function Payouts() {
+  const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const pageSize = 20;
   const [viewModalOpen, setViewModalOpen] = useState(false);
@@ -69,10 +71,10 @@ export default function Payouts() {
   const handleApprove = async (payout) => {
     try {
       await approvePayout({ payoutId: payout._id || payout.id }).unwrap();
-      handleSuccess("Payout approved");
+      handleSuccess(t('payouts.messages.payoutApproved'));
       refetch();
     } catch (err) {
-      handleError(err?.data?.message || "Failed to approve payout");
+      handleError(err?.data?.message || t('payouts.messages.approveFailed'));
     }
   };
 
@@ -93,14 +95,14 @@ export default function Payouts() {
 
   const performUpdatePointRate = async () => {
     const numeric = Number(pointRateValue);
-    if (Number.isNaN(numeric)) return handleError("Invalid rate");
+    if (Number.isNaN(numeric)) return handleError(t('payouts.messages.invalidRate'));
     try {
       await updatePointRate({ rate: numeric }).unwrap();
-      handleSuccess("Point rate updated");
+      handleSuccess(t('payouts.messages.pointRateUpdated'));
       setPointRateModalOpen(false);
       refetch();
     } catch (err) {
-      handleError(err?.data?.message || "Failed to update point rate");
+      handleError(err?.data?.message || t('payouts.messages.updateFailed'));
     }
   };
 
@@ -111,12 +113,12 @@ export default function Payouts() {
         payoutId: payoutToReject._id || payoutToReject.id,
         reason: rejectReason,
       }).unwrap();
-      handleSuccess("Payout rejected");
+      handleSuccess(t('payouts.messages.payoutRejected'));
       setRejectModalOpen(false);
       setPayoutToReject(null);
       refetch();
     } catch (err) {
-      handleError(err?.data?.message || "Failed to reject payout");
+      handleError(err?.data?.message || t('payouts.messages.rejectFailed'));
     }
   };
 
@@ -135,14 +137,14 @@ export default function Payouts() {
   return (
     <>
       <div className="rounded-t-lg m-5 rounded-b-none bg-[#6033E4] text-white py-3 flex flex-col ipad:flex-row justify-between items-start ipad:items-center mx-5 max-md:mx-3 px-5 max-md:px-3 gap-4 ipad:gap-0">
-        <PageHeading title="Payouts" />
+        <PageHeading title={t('payouts.title')} />
         <div className="flex flex-col ipad:flex-row items-center gap-4 ipad:gap-[50px] w-full ipad:w-auto max-md:items-start max-md:gap-3"></div>
         <div>
           <button
             onClick={openPointRateModal}
             className="bg-white text-[#6033E4] py-2 px-4 rounded-md"
           >
-            Point Rate Configuration
+            {t('payouts.pointRateConfiguration')}
           </button>
         </div>
       </div>
@@ -161,7 +163,7 @@ export default function Payouts() {
                   : "border border-blue-600/50"
               }`}
             >
-              All
+              {t('payouts.filters.all')}
             </button>
             <button
               onClick={() => {
@@ -174,7 +176,7 @@ export default function Payouts() {
                   : "border border-blue-600/50"
               }`}
             >
-              Pending
+              {t('payouts.filters.pending')}
             </button>
             <button
               onClick={() => {
@@ -187,7 +189,7 @@ export default function Payouts() {
                   : "border border-blue-600/50"
               }`}
             >
-              Completed
+              {t('payouts.filters.completed')}
             </button>
             <button
               onClick={() => {
@@ -200,7 +202,7 @@ export default function Payouts() {
                   : "border border-blue-600/50"
               }`}
             >
-              Rejected
+              {t('payouts.filters.rejected')}
             </button>
           </div>
         </div>
@@ -208,13 +210,13 @@ export default function Payouts() {
         <table className="min-w-full divide-y divide-gray-200">
           <thead>
             <tr className="text-xs text-[#6033E4] font-semibold uppercase text-left">
-              <th className="py-3 px-2">S.ID</th>
-              <th className="py-3 px-2">Full Name</th>
-              <th className="py-3 px-2">Method</th>
-              <th className="py-3 px-2">Points</th>
-              <th className="py-3 px-2">Amount</th>
-              <th className="py-3 px-2">Date</th>
-              <th className="py-3 px-2">Action</th>
+              <th className="py-3 px-2">{t('payouts.table.sId')}</th>
+              <th className="py-3 px-2">{t('payouts.table.fullName')}</th>
+              <th className="py-3 px-2">{t('payouts.table.method')}</th>
+              <th className="py-3 px-2">{t('payouts.table.points')}</th>
+              <th className="py-3 px-2">{t('payouts.table.amount')}</th>
+              <th className="py-3 px-2">{t('payouts.table.date')}</th>
+              <th className="py-3 px-2">{t('payouts.table.action')}</th>
             </tr>
           </thead>
           <tbody>
@@ -301,25 +303,25 @@ export default function Payouts() {
                             onClick={() => handleApprove(p)}
                             disabled={isApproving}
                           >
-                            {isApproving ? "Approving..." : "Approve"}
+                            {isApproving ? t('payouts.status.approving') : t('payouts.status.approve')}
                           </button>
                           <button
                             className="bg-[#ff4d4f] text-white px-2 py-1 rounded text-xs"
                             onClick={() => openRejectModal(p)}
                             disabled={isRejecting}
                           >
-                            {isRejecting ? "Rejecting..." : "Reject"}
+                            {isRejecting ? t('payouts.status.rejecting') : t('payouts.status.reject')}
                           </button>
                         </>
                       )}
                       {(status === "completed" || status === "approved") && (
                         <span className="bg-white border border-[#00c896] text-[#00c896] px-2 py-1 rounded text-xs">
-                          Approved
+                          {t('payouts.status.approved')}
                         </span>
                       )}
                       {status === "rejected" && (
                         <span className="bg-white border border-[#ff4d4f] text-[#ff4d4f] px-2 py-1 rounded text-xs">
-                          Rejected
+                          {t('payouts.status.rejected')}
                         </span>
                       )}
                       <button
@@ -342,7 +344,7 @@ export default function Payouts() {
         {/* Pagination */}
         <div className="flex items-center justify-between px-4 py-2 text-xs text-[#6033E4] mt-2">
           <span>
-            Page {pagination.currentPage} of {pagination.totalPages} | Total{" "}
+            {t('payouts.pagination.page')} {pagination.currentPage} {t('payouts.pagination.of')} {pagination.totalPages} | {t('payouts.pagination.total')}{" "}
             {pagination.totalRequests}
           </span>
           <div className="flex items-center gap-2">
@@ -396,30 +398,30 @@ export default function Payouts() {
           {details ? (
             <div className="bg-[#F5F6FA] rounded-lg p-6 text-center">
               <h2 className="text-xl font-semibold mb-6 text-[#6033E4]">
-                Payout Details
+                {t('payouts.viewModal.title')}
               </h2>
               <div className="text-left grid grid-cols-2 gap-y-3 gap-x-2 mb-8">
-                <span className="font-medium">Request ID</span>
+                <span className="font-medium">{t('payouts.viewModal.requestId')}</span>
                 <span className="text-right">
                   {details.transactionReference || details._id}
                 </span>
-                <span className="font-medium">Requested Points</span>
+                <span className="font-medium">{t('payouts.viewModal.requestedPoints')}</span>
                 <span className="text-right">
                   {details.requestedPoints ?? "-"}
                 </span>
-                <span className="font-medium">Amount</span>
+                <span className="font-medium">{t('payouts.viewModal.amount')}</span>
                 <span className="text-right text-[#00c896] font-semibold">
                   {formatEuro(details.amountInEuros ?? details.amount)}
                 </span>
-                <span className="font-medium">Payment Method</span>
+                <span className="font-medium">{t('payouts.viewModal.paymentMethod')}</span>
                 <span className="text-right">{details.paymentMethod}</span>
-                <span className="font-medium">Requested At</span>
+                <span className="font-medium">{t('payouts.viewModal.requestedAt')}</span>
                 <span className="text-right">
                   {details.requestDate
                     ? new Date(details.requestDate).toLocaleString()
                     : "-"}
                 </span>
-                <span className="font-medium">Status</span>
+                <span className="font-medium">{t('payouts.viewModal.status')}</span>
                 <span className="text-right">{details.status}</span>
               </div>
               <button
@@ -429,11 +431,11 @@ export default function Payouts() {
                 }}
                 className="bg-[#6033E4] text-white px-8 py-2 rounded-md font-medium hover:bg-[#4b27b8] transition"
               >
-                Close
+                {t('payouts.viewModal.close')}
               </button>
             </div>
           ) : (
-            <div className="p-6">Loading...</div>
+            <div className="p-6">{t('payouts.viewModal.loading')}</div>
           )}
         </Modal>
 
@@ -452,16 +454,16 @@ export default function Payouts() {
         >
           <div className="p-6">
             <h3 className="text-lg font-semibold mb-3 text-[#6033E4]">
-              Reject Payout
+              {t('payouts.rejectModal.title')}
             </h3>
             <p className="text-sm text-gray-600 mb-3">
-              Please provide a reason for rejection:
+              {t('payouts.rejectModal.reason')}
             </p>
             <textarea
               className="w-full border rounded p-2 h-28 resize-none"
               value={rejectReason}
               onChange={(e) => setRejectReason(e.target.value)}
-              placeholder="Rejection reason"
+              placeholder={t('payouts.rejectModal.placeholder')}
             />
             <div className="flex justify-end gap-2 mt-4">
               <button
@@ -472,14 +474,14 @@ export default function Payouts() {
                   setRejectReason("");
                 }}
               >
-                Cancel
+                {t('payouts.rejectModal.cancel')}
               </button>
               <button
                 className="px-4 py-2 rounded bg-[#ff4d4f] text-white"
                 onClick={performReject}
                 disabled={isRejecting || !rejectReason.trim()}
               >
-                {isRejecting ? "Rejecting..." : "Reject"}
+                {isRejecting ? t('payouts.rejectModal.rejecting') : t('payouts.rejectModal.reject')}
               </button>
             </div>
           </div>
@@ -496,21 +498,21 @@ export default function Payouts() {
         >
           <div className="p-6">
             <h3 className="text-lg font-semibold mb-3 text-[#6033E4]">
-              Point Rate Configuration
+              {t('payouts.pointRateModal.title')}
             </h3>
             {isPointRateLoading ? (
-              <div>Loading...</div>
+              <div>{t('payouts.pointRateModal.loading')}</div>
             ) : (
               <>
                 <div className="mb-3 text-sm text-gray-700">
-                  Current value:{" "}
+                  {t('payouts.pointRateModal.currentValue')}{" "}
                   <span className="font-semibold">
                     {pointRateData?.setting?.settingValue ??
                       pointRateData?.currentRate ??
                       "-"}
                   </span>
                 </div>
-                <label className="block text-sm mb-1">New rate</label>
+                <label className="block text-sm mb-1">{t('payouts.pointRateModal.newRate')}</label>
                 <input
                   type="number"
                   step={pointRateData?.metadata?.step ?? 0.01}
@@ -525,14 +527,14 @@ export default function Payouts() {
                     className="px-4 py-2 rounded bg-gray-100 text-gray-800"
                     onClick={() => setPointRateModalOpen(false)}
                   >
-                    Cancel
+                    {t('payouts.pointRateModal.cancel')}
                   </button>
                   <button
                     className="px-4 py-2 rounded bg-[#6033E4] text-white"
                     onClick={performUpdatePointRate}
                     disabled={isUpdatingPointRate}
                   >
-                    {isUpdatingPointRate ? "Saving..." : "Save"}
+                    {isUpdatingPointRate ? t('payouts.pointRateModal.saving') : t('payouts.pointRateModal.save')}
                   </button>
                 </div>
               </>

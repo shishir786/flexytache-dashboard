@@ -9,23 +9,25 @@ import {
 } from "recharts";
 import { useGetAdminUsersRatioQuery } from "../../redux/Api/userApi";
 import React from "react";
+import { useTranslation } from "../../i18n";
 
 const UserRatio = ({ year: propYear }) => {
+  const { t } = useTranslation();
   const year = propYear ?? new Date().getFullYear();
   const { data } = useGetAdminUsersRatioQuery({ year });
   const months = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "June",
-    "July",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
+    t('userRatio.months.jan'),
+    t('userRatio.months.feb'),
+    t('userRatio.months.mar'),
+    t('userRatio.months.apr'),
+    t('userRatio.months.may'),
+    t('userRatio.months.june'),
+    t('userRatio.months.july'),
+    t('userRatio.months.aug'),
+    t('userRatio.months.sep'),
+    t('userRatio.months.oct'),
+    t('userRatio.months.nov'),
+    t('userRatio.months.dec'),
   ];
   const monthly = Array.isArray(data?.monthly) ? data.monthly : [];
   const countsByIndex = new Map(
@@ -41,7 +43,7 @@ const UserRatio = ({ year: propYear }) => {
       const { month, users } = payload[0].payload;
       return (
         <div className="bg-[#F88015] text-[#001C54] px-[19px] py-1 rounded shadow-[0_22px_24px_rgba(0,0,0,0.25)]">
-          <p className="text-xs font-bold leading-[15px] mb-1">Users</p>
+          <p className="text-xs font-bold leading-[15px] mb-1">{t('userRatio.users')}</p>
           <p className="text-sm font-normal leading-[17px]">{users}</p>
         </div>
       );
@@ -66,7 +68,7 @@ const UserRatio = ({ year: propYear }) => {
             fill="#001C54"
             barSize={18}
             radius={[30, 30, 0, 0]}
-            name="Users"
+            name={t('userRatio.users')}
           />
         </BarChart>
       </ResponsiveContainer>

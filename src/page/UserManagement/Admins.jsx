@@ -7,8 +7,10 @@ import { handleSuccess, handleError } from "../../Toast";
 import { useMeQuery } from "../../redux/Api/authApi";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useTranslation } from "../../i18n/useTranslation";
 
 function Admins() {
+  const { t } = useTranslation();
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [selectedAdmin, setSelectedAdmin] = useState(null);
@@ -44,10 +46,10 @@ function Admins() {
       };
       await updateAdmin({ id, body }).unwrap();
       await refetch();
-      handleSuccess("Admin updated successfully.");
+      handleSuccess(t("admins.messages.updateSuccess"));
       setIsEditOpen(false);
     } catch (e) {
-      handleError("Failed to update admin.");
+      handleError(t("admins.messages.updateFailed"));
     }
   };
 
@@ -56,9 +58,9 @@ function Admins() {
       const id = selectedAdmin?.id;
       await deleteAdmin(id).unwrap();
       await refetch();
-      handleSuccess("Admin deleted successfully.");
+      handleSuccess(t("admins.messages.deleteSuccess"));
     } catch (e) {
-      handleError("Failed to delete admin.");
+      handleError(t("admins.messages.deleteFailed"));
     } finally {
       setIsDeleteOpen(false);
     }
@@ -84,12 +86,12 @@ function Admins() {
     <div className="bg-white shadow-lg rounded-2xl w-full-5 min-h-[40vh] overflow-hidden border border-gray-200 mx-5 mt-5">
       <ToastContainer />
       <div className="flex items-center justify-between bg-[#6033E4] px-6 py-4">
-        <h2 className="text-white text-3xl mt-4 font-bold">All Admins</h2>
+        <h2 className="text-white text-3xl mt-4 font-bold">{t("admins.title")}</h2>
         <Link
           to="/dashboard/createAdmin"
           className="bg-white text-[#6033E4] font-semibold px-5 py-2 rounded-lg shadow hover:bg-gray-100"
         >
-          Create Admin
+          {t("admins.createAdmin")}
         </Link>
       </div>
 
@@ -99,16 +101,16 @@ function Admins() {
             <thead className="bg-gray-50">
               <tr>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Admin
+                  {t("admins.table.admin")}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Email
+                  {t("admins.table.email")}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Role
+                  {t("admins.table.role")}
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Actions
+                  {t("admins.table.actions")}
                 </th>
               </tr>
             </thead>
@@ -137,12 +139,12 @@ function Admins() {
               )}
               {isError && !isLoading && (
                 <tr>
-                  <td colSpan={4} className="px-6 py-4 text-center text-red-500">Failed to load admins.</td>
+                  <td colSpan={4} className="px-6 py-4 text-center text-red-500">{t("admins.messages.failedToLoad")}</td>
                 </tr>
               )}
               {!isLoading && !isError && filteredAdmins.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="px-6 py-8 text-center text-gray-500">No admins to display.</td>
+                  <td colSpan={4} className="px-6 py-8 text-center text-gray-500">{t("admins.messages.noAdmins")}</td>
                 </tr>
               )}
               {!isLoading && !isError && filteredAdmins.map((a) => (
@@ -200,12 +202,12 @@ function Admins() {
         onCancel={() => setIsEditOpen(false)}
         footer={null}
         title={
-          <span className="text-[#0D2357] font-semibold">Edit Admin</span>
+          <span className="text-[#0D2357] font-semibold">{t("admins.editModal.title")}</span>
         }
       >
         <div className="space-y-4">
           <div>
-            <label className="block text-sm text-[#0D2357] mb-1">Name</label>
+            <label className="block text-sm text-[#0D2357] mb-1">{t("admins.editModal.name")}</label>
             <input
               type="text"
               name="name"
@@ -215,7 +217,7 @@ function Admins() {
             />
           </div>
           <div>
-            <label className="block text-sm text-[#0D2357] mb-1">Email</label>
+            <label className="block text-sm text-[#0D2357] mb-1">{t("admins.editModal.email")}</label>
             <input
               type="email"
               name="email"
@@ -227,7 +229,7 @@ function Admins() {
             />
           </div>
           <div>
-            <label className="block text-sm text-[#0D2357] mb-1">Role</label>
+            <label className="block text-sm text-[#0D2357] mb-1">{t("admins.editModal.role")}</label>
             <select
               name="role"
               value={editForm.role}
@@ -235,8 +237,8 @@ function Admins() {
               className="w-full px-3 py-2 border rounded-md outline-none focus:ring-2 focus:ring-[#6033E4]"
             >
              
-              <option value="admin">Admin</option>
-              <option value="moderator">Moderator</option>
+              <option value="admin">{t("admins.roles.admin")}</option>
+              <option value="moderator">{t("admins.roles.moderator")}</option>
             </select>
           </div>
           <div className="flex justify-end gap-3 pt-2">
@@ -244,14 +246,14 @@ function Admins() {
               onClick={() => setIsEditOpen(false)}
               className="px-4 py-2 rounded border border-gray-300"
             >
-              Cancel
+              {t("admins.editModal.cancel")}
             </button>
             <button
               onClick={handleEditSave}
               className="px-4 py-2 rounded bg-[#6033E4] text-white disabled:opacity-60"
               disabled={isUpdating}
             >
-              {isUpdating ? "Saving..." : "Save"}
+              {isUpdating ? t("admins.editModal.saving") : t("admins.editModal.save")}
             </button>
           </div>
         </div>
@@ -265,23 +267,23 @@ function Admins() {
         footer={null}
       >
         <div className="p-1 text-center">
-          <h3 className="text-lg font-semibold text-[#0D2357] mb-2">Confirm Delete</h3>
+          <h3 className="text-lg font-semibold text-[#0D2357] mb-2">{t("admins.deleteModal.title")}</h3>
           <p className="text-gray-600 mb-4">
-            Are you sure you want to delete {selectedAdmin?.name}?
+            {t("admins.deleteModal.message", { name: selectedAdmin?.name })}
           </p>
           <div className="flex justify-center gap-3">
             <button
               onClick={() => setIsDeleteOpen(false)}
               className="px-4 py-2 rounded border border-gray-300"
             >
-              Cancel
+              {t("admins.deleteModal.cancel")}
             </button>
             <button
               onClick={handleDeleteConfirm}
               className="px-4 py-2 rounded bg-red-600 text-white disabled:opacity-60"
               disabled={isDeleting}
             >
-              {isDeleting ? "Deleting..." : "Delete"}
+              {isDeleting ? t("admins.deleteModal.deleting") : t("admins.deleteModal.delete")}
             </button>
           </div>
         </div>

@@ -67,6 +67,13 @@ export const adminApi = baseApi.injectEndpoints({
         body,
       }),
     }),
+    resendResetOtp: builder.mutation({
+      query: (body) => ({
+        url: "/admin/resend-reset-otp",
+        method: "POST",
+        body,
+      }),
+    }),
     deleteAdmin: builder.mutation({
       query: (id) => ({
         url: `/admin/${id}`,
@@ -86,5 +93,6 @@ export const {
   useForgotPasswordMutation,
   useVerifyResetOtpMutation,
   useResetPasswordMutation,
+  useResendResetOtpMutation,
   useDeleteAdminMutation,
 } = adminApi;

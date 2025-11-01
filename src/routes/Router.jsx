@@ -8,7 +8,7 @@ import VerificationCode from "../auth/VerificationCode";
 import DashboardPage from "../components/Dashboard/Dashboard";
 import Feedback from "../components/Dashboard/Feedback";
 import DashboardLayout from "../layout/DashboardLayout";
-import BlockedUser from "../page/BlockedUser/BlockedUser";
+
 
 import Notification from "../page/Notification/Notification";
 import AboutUs from "../page/Settings/AboutUs";
@@ -28,16 +28,24 @@ import Payouts from "../page/Payouts/Payouts";
 function PrivateRoute({ children }) {
   const getCookie = (name) => {
     if (typeof document === "undefined") return null;
-    const match = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/([.$?*|{}()\[\]\\\/\+^])/g, "\\$1") + "=([^;]*)"));
+    const match = document.cookie.match(
+      new RegExp(
+        "(?:^|; )" +
+          name.replace(/([.$?*|{}()\[\]\\\/\+^])/g, "\\$1") +
+          "=([^;]*)"
+      )
+    );
     return match ? decodeURIComponent(match[1]) : null;
   };
   const cookieAccess = getCookie("accessToken");
-  const lsAccess = typeof localStorage !== "undefined" ? localStorage.getItem("accessToken") : null;
+  const lsAccess =
+    typeof localStorage !== "undefined"
+      ? localStorage.getItem("accessToken")
+      : null;
   const token = cookieAccess || lsAccess;
   if (!token) return <Navigate to="/login" replace />;
   return children;
 }
-
 
 export const router = createBrowserRouter([
   {
@@ -84,10 +92,7 @@ export const router = createBrowserRouter([
         path: "/dashboard/blogs",
         element: <Blog />,
       },
-      {
-        path: "/dashboard/blocked-users",
-        element: <BlockedUser />,
-      },
+      
       {
         path: "/dashboard/createAdmin",
         element: <AdminSignIn />,
@@ -134,7 +139,6 @@ export const router = createBrowserRouter([
         path: "/dashboard/notification/all-notifications",
         element: <Notification />,
       },
-
     ],
   },
   {

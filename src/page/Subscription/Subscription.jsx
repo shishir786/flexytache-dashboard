@@ -4,8 +4,10 @@ import PageHeading from "../../shared/PageHeading";
 import Client from "./Client";
 import Coupons from "./Coupons";
 import Provider from "./Provider";
+import { useTranslation } from "../../i18n/useTranslation";
 
 export default function Subscription() {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("client");
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -38,13 +40,13 @@ export default function Subscription() {
   return (
     <div>
       <div className="rounded-t-lg mt-5 rounded-b-none bg-[#6033E4] text-white py-3 flex flex-col ipad:flex-row justify-between items-start ipad:items-center mx-5 max-md:mx-3 px-5 max-md:px-3 gap-4 ipad:gap-0">
-        <PageHeading title="Subscriptions" />
+        <PageHeading title={t("subscription.main.title")} />
         <div className="flex flex-col ipad:flex-row items-center gap-4 ipad:gap-[50px] w-full ipad:w-auto max-md:items-start max-md:gap-3">
           <div className="relative w-full ipad:w-[300px] max-md:w-full">
             <div className="flex items-center">
               <input
                 type="text"
-                placeholder="Search Subscribers"
+                placeholder={t("subscription.main.searchPlaceholder")}
                 className="border-2 py-2 pl-10 pr-4 text-black outline-none w-full rounded-md max-md:text-sm"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -71,7 +73,7 @@ export default function Subscription() {
               }`}
               onClick={() => setActiveTab("client")}
             >
-              Clients
+              {t("subscription.main.tabs.clients")}
             </button>
             <button
               className={`border border-blue-600/50 py-2 px-4 ipad:px-6 max-md:px-3 rounded-md focus:outline-none text-sm ipad:text-base ${
@@ -81,7 +83,7 @@ export default function Subscription() {
               }`}
               onClick={() => setActiveTab("provider")}
             >
-              Providers
+              {t("subscription.main.tabs.providers")}
             </button>
             <button
               className={`border border-blue-600/50 py-2 px-4 ipad:px-6 max-md:px-3 rounded-md focus:outline-none text-sm ipad:text-base ${
@@ -91,7 +93,7 @@ export default function Subscription() {
               }`}
               onClick={() => setActiveTab("coupons")}
             >
-              Manage Configurations
+              {t("subscription.main.tabs.manageConfigurations")}
             </button>
           </div>
         </div>

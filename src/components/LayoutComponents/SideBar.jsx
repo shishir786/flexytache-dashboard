@@ -12,78 +12,79 @@ import { VscReport } from "react-icons/vsc";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Modal } from "antd"; // ✅ FIXED import
 import logo from "../../assets/header/logo.png";
-
-export const AdminItems = [
-  {
-    key: "dashboard",
-    label: "Dashboard",
-    icon: MdDashboard,
-    link: "/",
-  },
-  {
-    key: "user",
-    label: "Users",
-    icon: FaUsers,
-    link: "/dashboard/users",
-  },
-  {
-    key: "admins",
-    label: "Admins",
-    icon: BiCommand,
-    link: "/dashboard/admins",
-  },
-  {
-    key: "earnings",
-    label: "Earnings",
-    icon: MdOutlineBarChart,
-    link: "/dashboard/earnings",
-  },
-  {
-    key: "payouts",
-    label: "Payouts",
-    icon: BiMoneyWithdraw,
-    link: "/dashboard/payouts",
-  },
-  {
-    key: "subscriptions",
-    label: "Subscriptions",
-    icon: GiCrown,
-    link: "/dashboard/subscriptions",
-  },
-  {
-    key: "categories",
-    label: "Categories",
-    icon: GrDuplicate,
-    link: "/dashboard/categories",
-  },
-  {
-    key: "blogs",
-    label: "Blogs",
-    icon: PiNotepadBold,
-    link: "/dashboard/blogs",
-  },
-  {
-    key: "createAdmin",
-    label: "Create Admin",
-    icon: TbHomeDollar,
-    link: "/dashboard/createAdmin",
-  },
-  {
-    key: "report",
-    label: "Report",
-    icon: VscReport,
-    link: "/dashboard/report",
-  },
-  {
-    key: "settings",
-    label: "Settings",
-    icon: FaCog,
-    link: "/dashboard/Setting",
-  },
-
-];
+import { useTranslation } from "../../i18n";
 
 const SideBar = () => {
+  const { t } = useTranslation();
+
+  const AdminItems = [
+    {
+      key: "dashboard",
+      label: t("sidebar.navigation.dashboard"),
+      icon: MdDashboard,
+      link: "/",
+    },
+    {
+      key: "user",
+      label: t("sidebar.navigation.users"),
+      icon: FaUsers,
+      link: "/dashboard/users",
+    },
+    {
+      key: "admins",
+      label: t("sidebar.navigation.admins"),
+      icon: BiCommand,
+      link: "/dashboard/admins",
+    },
+    {
+      key: "earnings",
+      label: t("sidebar.navigation.earnings"),
+      icon: MdOutlineBarChart,
+      link: "/dashboard/earnings",
+    },
+    {
+      key: "payouts",
+      label: t("sidebar.navigation.payouts"),
+      icon: BiMoneyWithdraw,
+      link: "/dashboard/payouts",
+    },
+    {
+      key: "subscriptions",
+      label: t("sidebar.navigation.subscriptions"),
+      icon: GiCrown,
+      link: "/dashboard/subscriptions",
+    },
+    {
+      key: "categories",
+      label: t("sidebar.navigation.categories"),
+      icon: GrDuplicate,
+      link: "/dashboard/categories",
+    },
+    {
+      key: "blogs",
+      label: t("sidebar.navigation.blogs"),
+      icon: PiNotepadBold,
+      link: "/dashboard/blogs",
+    },
+    {
+      key: "createAdmin",
+      label: t("sidebar.navigation.createAdmin"),
+      icon: TbHomeDollar,
+      link: "/dashboard/createAdmin",
+    },
+    {
+      key: "report",
+      label: t("sidebar.navigation.report"),
+      icon: VscReport,
+      link: "/dashboard/report",
+    },
+    {
+      key: "settings",
+      label: t("sidebar.navigation.settings"),
+      icon: FaCog,
+      link: "/dashboard/Setting",
+    },
+  ];
   const [selectedKey, setSelectedKey] = useState("dashboard");
   const [expandedKeys, setExpandedKeys] = useState([]);
   const [isModalOpen, setIsModalOpen] = useState(false); // ✅ FIXED state
@@ -233,7 +234,7 @@ const SideBar = () => {
               className="w-full flex items-center text-red-500 text-start rounded-md p-3"
             >
               <IoIosLogIn className="text-2xl mr-3" />
-              <span>Log Out</span>
+              <span>{t("sidebar.logOut")}</span>
             </button>
           </div>
         </div>
@@ -243,14 +244,14 @@ const SideBar = () => {
       <Modal open={isModalOpen} centered onCancel={handleCancel} footer={null}>
         <div className="p-5 text-center">
           <h1 className="text-2xl text-[#0D0D0D] font-semibold mb-4">
-            Are you sure you want to log out?
+            {t("sidebar.logoutConfirmTitle")}
           </h1>
           <div className="flex justify-between gap-5">
             <button
               onClick={handleCancel}
               className="text-[#001C54] border-2 border-[#001C54] bg-white font-semibold w-full py-2 rounded transition duration-200"
             >
-              Cancel
+              {t("sidebar.cancel")}
             </button>
             <button
               onClick={() => {
@@ -262,8 +263,10 @@ const SideBar = () => {
                   }
                   try {
                     // clear cookies
-                    document.cookie = "accessToken=; Max-Age=0; Path=/; SameSite=Lax";
-                    document.cookie = "refreshToken=; Max-Age=0; Path=/; SameSite=Lax";
+                    document.cookie =
+                      "accessToken=; Max-Age=0; Path=/; SameSite=Lax";
+                    document.cookie =
+                      "refreshToken=; Max-Age=0; Path=/; SameSite=Lax";
                     document.cookie = "token=; Max-Age=0; Path=/; SameSite=Lax";
                   } catch {}
                   try {
@@ -277,7 +280,7 @@ const SideBar = () => {
               }}
               className="bg-red-500 text-white font-semibold w-full py-2 rounded transition duration-200"
             >
-              {isLoggingOut ? "Logging out..." : "Yes, Log Out"}
+              {isLoggingOut ? t("sidebar.loggingOut") : t("sidebar.yesLogOut")}
             </button>
           </div>
         </div>

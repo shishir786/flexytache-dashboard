@@ -15,8 +15,10 @@ import {
 } from "../../redux/Api/userApi";
 import Client from "./Client";
 import Provider from "./Provider";
+import { useTranslation } from "../../i18n/useTranslation";
 
 const Users = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const isClientRoute = location.pathname.includes("/dashboard/users/client");
@@ -77,10 +79,7 @@ const Users = () => {
     setSelectedUser(user);
     setIsModalOpen(true);
   };
-  const openBlockedUsersModal = () => {
-    navigate("/dashboard/blocked-users");
-  };
-
+  
   const apiRows = Array.isArray(usersResp?.users)
     ? usersResp.users.map((u, idx) => ({
         key: u._id || `${idx}`,
@@ -100,9 +99,9 @@ const Users = () => {
   const dataSource = apiRows;
 
   const columns = [
-    { title: "No", dataIndex: "no", key: "no" },
+    { title: t("users.table.no"), dataIndex: "no", key: "no" },
     {
-      title: "User Name",
+      title: t("users.table.userName"),
       key: "userName",
       render: (_, record) => (
         <div className="flex items-center gap-3">
@@ -115,11 +114,11 @@ const Users = () => {
         </div>
       ),
     },
-    { title: "Phone Number", dataIndex: "phoneNumber", key: "phoneNumber" },
-    { title: "Joined Date", dataIndex: "joinedDate", key: "joinedDate" },
-    { title: "Email", dataIndex: "email", key: "email" },
+    { title: t("users.table.phoneNumber"), dataIndex: "phoneNumber", key: "phoneNumber" },
+    { title: t("users.table.joinedDate"), dataIndex: "joinedDate", key: "joinedDate" },
+    { title: t("users.table.email"), dataIndex: "email", key: "email" },
     {
-      title: "Action",
+      title: t("users.table.action"),
       key: "action",
       render: (_, record) => (
         <div className="flex items-center gap-2">
@@ -144,13 +143,13 @@ const Users = () => {
     <>
       <div>
         <div className="rounded-t-lg mt-5 rounded-b-none bg-[#6033E4] text-white py-3 flex flex-col ipad:flex-row justify-between items-start ipad:items-center mx-5 max-md:mx-3 px-5 max-md:px-3 gap-4 ipad:gap-0">
-          <PageHeading title="User List" />
+          <PageHeading title={t("users.title")} />
           <div className="flex flex-col ipad:flex-row items-center gap-4 ipad:gap-[50px] w-full ipad:w-auto max-md:items-start max-md:gap-3">
             <div className="relative w-full ipad:w-[300px] max-md:w-full">
               <div className="flex items-center">
                 <input
                   type="text"
-                  placeholder="Search User"
+                  placeholder={t("users.searchPlaceholder")}
                   className="border-2 py-2 pl-10 pr-4 text-black outline-none w-full rounded-md max-md:text-sm"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -235,7 +234,7 @@ const Users = () => {
                 disabled={isExportingProviders}
                 className="bg-sky-600 text-white px-3 py-2 rounded hover:opacity-90"
               >
-                {isExportingProviders ? "Exporting..." : "Export Providers"}
+                {isExportingProviders ? t("users.exporting") : t("users.exportProviders")}
               </button>
             )}
 
@@ -305,7 +304,7 @@ const Users = () => {
                 disabled={isExportingUsers}
                 className="bg-sky-600 text-white px-3 py-2 rounded hover:opacity-90"
               >
-                {isExportingUsers ? "Exporting..." : "Export Users"}
+                {isExportingUsers ? t("users.exporting") : t("users.exportUsers")}
               </button>
             )}
           </div>
@@ -321,7 +320,7 @@ const Users = () => {
                     : "bg-white text-black hover:text-white hover:bg-[#6033E4]"
                 }`}
               >
-                Clients
+                {t("users.clients")}
               </button>
               <button
                 onClick={() => navigate("/dashboard/users/provider")}
@@ -331,7 +330,7 @@ const Users = () => {
                     : "bg-white text-black hover:text-white hover:bg-[#6033E4]"
                 }`}
               >
-                Providers
+                {t("users.providers")}
               </button>
             </div>
           </div>

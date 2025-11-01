@@ -5,8 +5,10 @@ import "react-toastify/dist/ReactToastify.css";
 import { handleSuccess, handleError } from "../Toast";
 import { useCreateAdminMutation } from "../redux/Api/adminApi";
 import { IoEyeOffOutline, IoEyeOutline } from "react-icons/io5";
+import { useTranslation } from "../i18n/useTranslation";
 
 function AdminSignIn() {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -27,12 +29,17 @@ function AdminSignIn() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.password || !formData.adminLevel) {
-      alert("Please fill all required fields.");
+    if (
+      !formData.name ||
+      !formData.email ||
+      !formData.password ||
+      !formData.adminLevel
+    ) {
+      alert(t("createAdmin.messages.fillAllFields"));
       return;
     }
     if (formData.password.length < 6) {
-      alert("Password must be at least 6 characters.");
+      alert(t("createAdmin.messages.passwordMinLength"));
       return;
     }
     try {
@@ -43,11 +50,12 @@ function AdminSignIn() {
         adminLevel: formData.adminLevel,
       };
       await createAdmin(body).unwrap();
-      handleSuccess("Admin created successfully.");
-      setFormData({ name: "", email: "", password: "",  adminLevel: "" });
+      handleSuccess(t("createAdmin.messages.createSuccess"));
+      setFormData({ name: "", email: "", password: "", adminLevel: "" });
       setTimeout(() => navigate("/dashboard/admins"), 1200);
     } catch (err) {
-      const message = err?.data?.message || err?.error || "Failed to create admin.";
+      const message =
+        err?.data?.message || err?.error || t("createAdmin.messages.createFailed");
       console.error("Create admin error:", err);
       handleError(message);
     }
@@ -58,20 +66,20 @@ function AdminSignIn() {
       <ToastContainer />
       {/* Header */}
       <div className="bg-[#6033E4] px-6 py-4">
-        <h2 className="text-white text-3xl mt-4 font-bold">Create Admin</h2>
+        <h2 className="text-white text-3xl mt-4 font-bold">{t("createAdmin.title")}</h2>
       </div>
 
       {/* Form */}
       <form className="px-6 py-8 space-y-6" onSubmit={handleSubmit}>
         {/* Name */}
         <div>
-          <label className="block text-[#0D2357] font-medium mb-2">Name</label>
+          <label className="block text-[#0D2357] font-medium mb-2">{t("createAdmin.form.name")}</label>
           <input
             type="text"
             name="name"
             value={formData.name}
             onChange={handleChange}
-            placeholder="jhon doe"
+            placeholder={t("createAdmin.form.placeholders.name")}
             className="w-full px-4 py-3 border rounded-lg outline-none focus:ring-2 focus:ring-[#0D2357] placeholder:text-gray-400"
             required
           />
@@ -79,13 +87,13 @@ function AdminSignIn() {
 
         {/* Email */}
         <div>
-          <label className="block text-[#0D2357] font-medium mb-2">Email</label>
+          <label className="block text-[#0D2357] font-medium mb-2">{t("createAdmin.form.email")}</label>
           <input
             type="email"
             name="email"
             value={formData.email}
             onChange={handleChange}
-            placeholder="abc@gmail.com"
+            placeholder={t("createAdmin.form.placeholders.email")}
             className="w-full px-4 py-3 border rounded-lg outline-none focus:ring-2 focus:ring-[#0D2357] placeholder:text-gray-400"
             required
           />
@@ -95,7 +103,7 @@ function AdminSignIn() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <label className="block text-[#0D2357] font-medium mb-2">
-              Create Password
+              {t("createAdmin.form.createPassword")}
             </label>
             <div className="relative">
               <input
@@ -103,7 +111,7 @@ function AdminSignIn() {
                 name="password"
                 value={formData.password}
                 onChange={handleChange}
-                placeholder="********"
+                placeholder={t("createAdmin.form.placeholders.password")}
                 className="w-full px-4 py-3 border rounded-lg outline-none focus:ring-2 focus:ring-[#0D2357] placeholder:text-gray-400"
                 required
               />
@@ -122,7 +130,7 @@ function AdminSignIn() {
           </div>
           <div>
             <label className="block text-[#0D2357] font-medium mb-2">
-              Admin Level
+              {t("createAdmin.form.adminLevel")}
             </label>
             <div className="relative">
               <select
@@ -133,11 +141,11 @@ function AdminSignIn() {
                 required
               >
                 <option value="" disabled>
-                  Select level
+                  {t("createAdmin.form.placeholders.selectLevel")}
                 </option>
 
-                <option value="admin">Admin</option>
-                <option value="moderator">Moderator</option>
+                <option value="admin">{t("createAdmin.adminLevels.admin")}</option>
+                <option value="moderator">{t("createAdmin.adminLevels.moderator")}</option>
               </select>
             </div>
           </div>
@@ -149,7 +157,7 @@ function AdminSignIn() {
           className="w-full bg-[#6033E4] text-white font-semibold py-3 rounded-lg shadow-md hover:bg-[#001f47] transition text-lg mt-2 disabled:opacity-60"
           disabled={isLoading}
         >
-          {isLoading ? "Creating..." : "Create Admin"}
+          {isLoading ? t("createAdmin.buttons.creating") : t("createAdmin.buttons.createAdmin")}
         </button>
       </form>
     </div>

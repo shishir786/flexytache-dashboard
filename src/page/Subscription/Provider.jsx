@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useGetProvidersPagedQuery } from "../../redux/Api/userApi";
+import { useTranslation } from "../../i18n/useTranslation";
 
 export default function Provider({ searchTerm = "" }) {
+  const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
@@ -28,8 +30,12 @@ export default function Provider({ searchTerm = "" }) {
         `https://avatar.iran.liara.run/username?username=${encodeURIComponent(
           u.fullname || u.email || "Provider"
         )}`,
-      status: u.isPremiumMember ? "Paid" : "Inactive",
-      plan: u.isPremiumMember ? "Premium" : "Free",
+      status: u.isPremiumMember
+        ? t("subscription.provider.status.paid")
+        : t("subscription.provider.status.inactive"),
+      plan: u.isPremiumMember
+        ? t("subscription.provider.plans.premium")
+        : t("subscription.provider.plans.free"),
       date: u.createdAt
         ? new Date(u.createdAt).toLocaleDateString("en-GB")
         : "",
@@ -54,12 +60,24 @@ export default function Provider({ searchTerm = "" }) {
           <table className="min-w-full divide-y divide-gray-200">
             <thead>
               <tr className="text-xs text-[#6033E4] font-semibold uppercase text-left">
-                <th className="py-3 px-2">S.ID</th>
-                <th className="py-3 px-2">User</th>
-                <th className="py-3 px-2">Email</th>
-                <th className="py-3 px-2">Status</th>
-                <th className="py-3 px-2">Plan</th>
-                <th className="py-3 px-2">Joined</th>
+                <th className="py-3 px-2">
+                  {t("subscription.provider.table.sId")}
+                </th>
+                <th className="py-3 px-2">
+                  {t("subscription.provider.table.user")}
+                </th>
+                <th className="py-3 px-2">
+                  {t("subscription.provider.table.email")}
+                </th>
+                <th className="py-3 px-2">
+                  {t("subscription.provider.table.status")}
+                </th>
+                <th className="py-3 px-2">
+                  {t("subscription.provider.table.plan")}
+                </th>
+                <th className="py-3 px-2">
+                  {t("subscription.provider.table.joined")}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -78,11 +96,13 @@ export default function Provider({ searchTerm = "" }) {
                   </td>
                   <td className="py-2 px-2">{row.email}</td>
                   <td className="py-2 px-2">
-                    {row.status === "Paid" ? (
-                      <span className="text-[#00c896] font-medium">Paid</span>
+                    {row.status === t("subscription.provider.status.paid") ? (
+                      <span className="text-[#00c896] font-medium">
+                        {t("subscription.provider.status.paid")}
+                      </span>
                     ) : (
                       <span className="text-[#ff7a00] font-medium">
-                        Inactive
+                        {t("subscription.provider.status.inactive")}
                       </span>
                     )}
                   </td>
@@ -96,7 +116,7 @@ export default function Provider({ searchTerm = "" }) {
                     colSpan={6}
                     className="py-6 text-center text-gray-500 text-sm"
                   >
-                    No providers found.
+                    {t("subscription.provider.noProvidersFound")}
                   </td>
                 </tr>
               )}
@@ -105,8 +125,9 @@ export default function Provider({ searchTerm = "" }) {
           {/* Pagination Controls */}
           <div className="flex items-center justify-between px-4 py-2 text-xs text-[#6033E4] mt-2">
             <span>
-              SHOWING {(page - 1) * pageSize + 1}-
-              {Math.min(page * pageSize, total)} OF {total}
+              {t("subscription.provider.pagination.showing")}{" "}
+              {(page - 1) * pageSize + 1}-{Math.min(page * pageSize, total)}{" "}
+              {t("subscription.provider.pagination.of")} {total}
             </span>
             <div className="flex items-center gap-2">
               <button

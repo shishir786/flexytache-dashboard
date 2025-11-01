@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { NotificationProvider } from "./context/NotificationContext";
+import { LanguageProvider } from "./i18n";
 import "./index.css";
 
 import { Provider } from "react-redux";
@@ -12,11 +13,13 @@ import { router } from "./routes/Router";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <NotificationProvider>
-      <Provider store={store}>
-        <RouterProvider router={router} />
-        <ToastContainer />
-      </Provider>
-    </NotificationProvider>
+    <LanguageProvider>
+      <NotificationProvider>
+        <Provider store={store}>
+          <RouterProvider router={router} />
+          <ToastContainer />
+        </Provider>
+      </NotificationProvider>
+    </LanguageProvider>
   </StrictMode>
 );

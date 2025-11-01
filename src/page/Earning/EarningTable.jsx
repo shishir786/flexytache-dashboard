@@ -3,11 +3,11 @@ import Modal from "antd/es/modal/Modal";
 import { FaRegEye, FaFileDownload } from "react-icons/fa";
 import jsPDF from "jspdf";
 import { message } from "antd";
-import {
-  useGetAdminTransactionsQuery,
-} from "../../redux/Api/transactionsApi";
+import { useGetAdminTransactionsQuery } from "../../redux/Api/transactionsApi";
+import { useTranslation } from "../../i18n";
 
 export default function EarningTable() {
+  const { t } = useTranslation();
   // Pagination state
   const [page, setPage] = useState(1);
   const pageSize = 20;
@@ -57,7 +57,10 @@ export default function EarningTable() {
         import.meta.env.VITE_API_URL ||
         "https://dalilarehan-backend.onrender.com/api/v1";
       const token = getAuthToken();
-      message.loading({ content: "Preparing invoice...", key: "invoice" });
+      message.loading({
+        content: t("earning.table.messages.preparingInvoice"),
+        key: "invoice",
+      });
       const res = await fetch(`${baseUrl}/transactions/admin/${id}/invoice`, {
         method: "GET",
         headers: {
@@ -77,9 +80,16 @@ export default function EarningTable() {
       a.click();
       a.remove();
       window.URL.revokeObjectURL(url);
-      message.success({ content: "Invoice downloaded", key: "invoice", duration: 2 });
+      message.success({
+        content: t("earning.table.messages.invoiceDownloaded"),
+        key: "invoice",
+        duration: 2,
+      });
     } catch (e) {
-      message.error({ content: "Failed to download invoice", key: "invoice" });
+      message.error({
+        content: t("earning.table.messages.downloadFailed"),
+        key: "invoice",
+      });
     }
   };
 
@@ -122,40 +132,48 @@ export default function EarningTable() {
         <table className="min-w-full divide-y divide-gray-200">
           <thead>
             <tr className="text-xs text-gray-500 uppercase text-left">
-              <th className="py-3 px-2">No</th>
-              <th className="py-3 px-2">Name</th>
-              <th className="py-3 px-2">Type</th>
-              <th className="py-3 px-2">Amount</th>
-              <th className="py-3 px-2">Date</th>
-              <th className="py-3 px-2">Action</th>
+              <th className="py-3 px-2">{t("earning.table.headers.no")}</th>
+              <th className="py-3 px-2">{t("earning.table.headers.name")}</th>
+              <th className="py-3 px-2">{t("earning.table.headers.type")}</th>
+              <th className="py-3 px-2">{t("earning.table.headers.amount")}</th>
+              <th className="py-3 px-2">{t("earning.table.headers.date")}</th>
+              <th className="py-3 px-2">{t("earning.table.headers.action")}</th>
             </tr>
           </thead>
           <tbody>
             {items.length > 0 &&
-              items.map((t, idx) => {
+              items.map((transaction, idx) => {
                 const typeLabel =
-                  t?.type === "subscription_payment"
-                    ? "Subscription"
-                    : t?.type === "points_purchase"
-                    ? "Points Purchase"
-                    : t?.type || "";
-                const dt = t?.completedAt || t?.createdAt || null;
+                  transaction?.type === "subscription_payment"
+                    ? t("earning.table.types.subscription")
+                    : transaction?.type === "points_purchase"
+                    ? t("earning.table.types.pointsPurchase")
+                    : transaction?.type || "";
+                const dt =
+                  transaction?.completedAt || transaction?.createdAt || null;
                 const row = {
                   id: idx + 1 + (page - 1) * pageSize,
-                  name: t?.userId?.fullname || t?.userId?.email || "Unknown",
+                  name:
+                    transaction?.userId?.fullname ||
+                    transaction?.userId?.email ||
+                    "Unknown",
                   typeLabel,
-                  amount: `${t?.amount >= 0 ? "+" : ""}€${t?.amount || 0}`,
+                  amount: `${transaction?.amount >= 0 ? "+" : ""}€${
+                    transaction?.amount || 0
+                  }`,
                   amountColor:
-                    t?.amount >= 0 ? "text-green-500" : "text-red-500",
+                    transaction?.amount >= 0
+                      ? "text-green-500"
+                      : "text-red-500",
                   date: dt ? new Date(dt).toLocaleString() : "",
-                  transactionId: t?.transactionId || "",
-                  email: t?.userId?.email || "",
-                  txnDbId: t?._id || "",
+                  transactionId: transaction?.transactionId || "",
+                  email: transaction?.userId?.email || "",
+                  txnDbId: transaction?._id || "",
                 };
 
                 return (
                   <tr
-                    key={t?._id || row.id}
+                    key={transaction?._id || row.id}
                     className="border-b hover:bg-gray-50 text-sm"
                   >
                     <td className="py-2 px-2">
@@ -185,7 +203,9 @@ export default function EarningTable() {
                         onClick={() => {
                           setSelectedRow(row);
                           const id = row.txnDbId || row._id || row.id;
-                          const filename = `invoice_${row.transactionId || id}.pdf`;
+                          const filename = `invoice_${
+                            row.transactionId || id
+                          }.pdf`;
                           downloadInvoiceFile({ id, filename });
                         }}
                       >
@@ -202,7 +222,7 @@ export default function EarningTable() {
                   colSpan={6}
                   className="py-6 px-2 text-center text-sm text-gray-500"
                 >
-                  No transactions to display.
+                  {t("earning.table.noTransactions")}
                 </td>
               </tr>
             )}
@@ -213,7 +233,9 @@ export default function EarningTable() {
         {items.length > 0 && (
           <div className="flex items-center justify-between px-4 py-2 text-xs text-gray-500">
             <span>
-              Page {pagination.currentPage} of {pagination.totalPages} | Total{" "}
+              {t("earning.table.pagination.page")} {pagination.currentPage}{" "}
+              {t("earning.table.pagination.of")} {pagination.totalPages} |{" "}
+              {t("earning.table.pagination.total")}{" "}
               {pagination.totalTransactions}
             </span>
             <div className="flex items-center gap-2">
@@ -267,22 +289,34 @@ export default function EarningTable() {
         {selectedRow && (
           <div className="bg-[#F5F6FA] rounded-lg p-8 text-center">
             <h2 className="text-2xl font-semibold mb-6 text-[#6033E4]">
-              Transaction Details
+              {t("earning.table.modal.title")}
             </h2>
             <div className="text-left grid grid-cols-2 gap-y-3 gap-x-2 mb-8">
-              <span className="font-medium">Transaction ID</span>
+              <span className="font-medium">
+                {t("earning.table.modal.transactionId")}
+              </span>
               <span className="text-right">
                 {selectedRow.transactionId || "-"}
               </span>
-              <span className="font-medium">Transaction Type</span>
+              <span className="font-medium">
+                {t("earning.table.modal.transactionType")}
+              </span>
               <span className="text-right">{selectedRow.typeLabel || "-"}</span>
-              <span className="font-medium">Date</span>
+              <span className="font-medium">
+                {t("earning.table.modal.date")}
+              </span>
               <span className="text-right">{selectedRow.date}</span>
-              <span className="font-medium">Name</span>
+              <span className="font-medium">
+                {t("earning.table.modal.name")}
+              </span>
               <span className="text-right">{selectedRow.name}</span>
-              <span className="font-medium">Email</span>
+              <span className="font-medium">
+                {t("earning.table.modal.email")}
+              </span>
               <span className="text-right">{selectedRow.email || "-"}</span>
-              <span className="font-medium">Amount</span>
+              <span className="font-medium">
+                {t("earning.table.modal.amount")}
+              </span>
               <span className="text-right">{selectedRow.amount}</span>
             </div>
             <div className="flex gap-4 justify-center">
@@ -290,13 +324,13 @@ export default function EarningTable() {
                 onClick={() => setModalOpen(false)}
                 className="border border-[#6033E4] text-[#6033E4] px-8 py-2 rounded-md font-medium hover:bg-[#edeaff] transition"
               >
-                Cancel
+                {t("earning.table.modal.cancel")}
               </button>
               <button
                 onClick={handleDownloadInvoice}
                 className="bg-[#6033E4] text-white px-8 py-2 rounded-md font-medium hover:bg-[#4b28b6] transition"
               >
-                Download Invoice
+                {t("earning.table.modal.downloadInvoice")}
               </button>
             </div>
           </div>
@@ -305,4 +339,3 @@ export default function EarningTable() {
     </div>
   );
 }
-

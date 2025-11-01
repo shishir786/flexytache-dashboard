@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useGetAdminUsersPagedQuery } from "../../redux/Api/userApi";
+import { useTranslation } from "../../i18n/useTranslation";
 
 export default function Client({ searchTerm = "" }) {
+  const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
 
@@ -31,8 +33,12 @@ export default function Client({ searchTerm = "" }) {
         `https://avatar.iran.liara.run/username?username=${encodeURIComponent(
           u.fullname || u.email || "User"
         )}`,
-      status: u.isPremiumMember ? "Paid" : "Inactive",
-      plan: u.isPremiumMember ? "Premium" : "Free",
+      status: u.isPremiumMember
+        ? t("subscription.client.status.paid")
+        : t("subscription.client.status.inactive"),
+      plan: u.isPremiumMember
+        ? t("subscription.client.plans.premium")
+        : t("subscription.client.plans.free"),
       date: u.createdAt
         ? new Date(u.createdAt).toLocaleDateString("en-GB")
         : "",
@@ -57,12 +63,24 @@ export default function Client({ searchTerm = "" }) {
           <table className="min-w-full divide-y divide-gray-200">
             <thead>
               <tr className="text-xs text-[#5b34d1] font-semibold uppercase text-left">
-                <th className="py-3 px-2">S.ID</th>
-                <th className="py-3 px-2">User</th>
-                <th className="py-3 px-2">Email</th>
-                <th className="py-3 px-2">Status</th>
-                <th className="py-3 px-2">Plan</th>
-                <th className="py-3 px-2">Joined</th>
+                <th className="py-3 px-2">
+                  {t("subscription.client.table.sId")}
+                </th>
+                <th className="py-3 px-2">
+                  {t("subscription.client.table.user")}
+                </th>
+                <th className="py-3 px-2">
+                  {t("subscription.client.table.email")}
+                </th>
+                <th className="py-3 px-2">
+                  {t("subscription.client.table.status")}
+                </th>
+                <th className="py-3 px-2">
+                  {t("subscription.client.table.plan")}
+                </th>
+                <th className="py-3 px-2">
+                  {t("subscription.client.table.joined")}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -81,11 +99,13 @@ export default function Client({ searchTerm = "" }) {
                   </td>
                   <td className="py-2 px-2">{row.email}</td>
                   <td className="py-2 px-2">
-                    {row.status === "Paid" ? (
-                      <span className="text-[#00c896] font-medium">Paid</span>
+                    {row.status === t("subscription.client.status.paid") ? (
+                      <span className="text-[#00c896] font-medium">
+                        {t("subscription.client.status.paid")}
+                      </span>
                     ) : (
                       <span className="text-[#ff7a00] font-medium">
-                        Inactive
+                        {t("subscription.client.status.inactive")}
                       </span>
                     )}
                   </td>
@@ -99,7 +119,7 @@ export default function Client({ searchTerm = "" }) {
                     colSpan={6}
                     className="py-6 text-center text-gray-500 text-sm"
                   >
-                    No users found.
+                    {t("subscription.client.noUsersFound")}
                   </td>
                 </tr>
               )}
@@ -108,8 +128,9 @@ export default function Client({ searchTerm = "" }) {
           {/* Pagination Controls */}
           <div className="flex items-center justify-between px-4 py-2 text-xs text-[#6033E4] mt-2">
             <span>
-              SHOWING {(page - 1) * pageSize + 1}-
-              {Math.min(page * pageSize, total)} OF {total}
+              {t("subscription.client.pagination.showing")}{" "}
+              {(page - 1) * pageSize + 1}-{Math.min(page * pageSize, total)}{" "}
+              {t("subscription.client.pagination.of")} {total}
             </span>
             <div className="flex items-center gap-2">
               <button

@@ -7,8 +7,10 @@ import PageHeading from "../../shared/PageHeading";
 import EarningChart from "./EarningChart";
 import EarningPayout from "./EarningPayout";
 import EarningTable from "./EarningTable";
+import { useTranslation } from "../../i18n";
 
 export default function Earning() {
+  const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState("transactions");
   const [plansModalOpen, setPlansModalOpen] = useState(false);
   const currentYear = new Date().getFullYear();
@@ -40,7 +42,7 @@ export default function Earning() {
             {isDashboardLoading ? "--" : euroRaw(summary.avgTransactionAmount)}
           </p>
           <span className="text-[#0D2357] text-sm lg:text-lg font-medium text-center">
-            Average Transaction
+            {t("earning.stats.averageTransaction")}
           </span>
         </div>
         <div className="w-px h-16 bg-[#F4B057] mx-4" />
@@ -49,7 +51,7 @@ export default function Earning() {
             {isDashboardLoading ? "--" : euroRaw(summary.currentMonthRevenue)}
           </p>
           <span className="text-[#0D2357] text-sm lg:text-lg font-medium text-center">
-            Current Month Revenue
+            {t("earning.stats.currentMonthRevenue")}
           </span>
         </div>
         <div className="w-px h-16 bg-[#F4B057] mx-4" />
@@ -58,7 +60,7 @@ export default function Earning() {
             {isDashboardLoading ? "--" : euroRaw(summary.totalRevenue)}
           </p>
           <span className="text-[#0D2357] text-sm lg:text-lg font-medium text-center">
-            Total Revenue
+            {t("earning.stats.totalRevenue")}
           </span>
         </div>
       </div>
@@ -69,13 +71,13 @@ export default function Earning() {
 
       {/* Heading + Search */}
       <div className="rounded-t-lg mt-5 bg-[#6033E4] text-white py-3 flex flex-col ipad:flex-row justify-between items-start ipad:items-center  px-5 gap-4">
-        <PageHeading title="Earnings" />
+        <PageHeading title={t("earning.title")} />
         <div className="flex flex-col ipad:flex-row items-center gap-4 w-full ipad:w-auto">
           <button
             className="bg-white text-[#6033E4] py-2 px-4 ipad:px-6 rounded-md hover:bg-gray-100 focus:outline-none whitespace-nowrap text-sm ipad:text-base max-md:font-medium"
             onClick={() => setPlansModalOpen(true)}
           >
-            Configure Points Prices
+            {t("earning.buttons.configurePointsPrices")}
           </button>
         </div>
       </div>
@@ -92,7 +94,7 @@ export default function Earning() {
               }`}
               onClick={() => setActiveTab("transactions")}
             >
-              Transactions
+              {t("earning.buttons.transactions")}
             </button>
             <button
               className={`border border-blue-600/50 py-2 px-4 rounded-md ${
@@ -102,13 +104,13 @@ export default function Earning() {
               }`}
               onClick={() => setActiveTab("payouts")}
             >
-              Payouts
+              {t("earning.buttons.payouts")}
             </button>
           </div>
           <div className="flex items-center gap-5 border p-2 border-gray-500 rounded-md">
             <div className="flex items-center gap-2">
               <HiOutlineBarsArrowDown size={21} />
-              <h2 className="capitalize">Date</h2>
+              <h2 className="capitalize">{t("earning.filters.date")}</h2>
             </div>
             <IoIosArrowDown size={21} />
             <select

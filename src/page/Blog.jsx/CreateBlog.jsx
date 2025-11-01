@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { message } from "antd";
 import { useCreateBlogMutation } from "../../redux/Api/blogApi";
+import { useTranslation } from "../../i18n";
 
 const CreateBlog = ({ onCancel }) => {
+  const { t } = useTranslation();
   const [featured, setFeatured] = useState(false);
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("");
@@ -22,7 +24,7 @@ const CreateBlog = ({ onCancel }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title.trim() || !content.trim()) {
-      message.error("Title and content are required");
+      message.error(t("createBlog.messages.titleContentRequired"));
       return;
     }
     try {
@@ -51,7 +53,9 @@ const CreateBlog = ({ onCancel }) => {
         };
       }
       const res = await createBlog(payload).unwrap();
-      message.success(res?.message || "Blog created successfully");
+      message.success(
+        res?.message || t("createBlog.messages.blogCreatedSuccess")
+      );
       // reset form
       setFeatured(false);
       setTitle("");
@@ -60,10 +64,17 @@ const CreateBlog = ({ onCancel }) => {
       setContent("");
       if (onCancel) onCancel();
     } catch (err) {
-      const apiMsg = err?.data?.message || err?.error || "Failed to create blog";
+      const apiMsg =
+        err?.data?.message ||
+        err?.error ||
+        t("createBlog.messages.createFailed");
       const lower = String(apiMsg).toLowerCase();
-      if (lower.includes("already exists") || lower.includes("duplicate") || lower.includes("slug")) {
-        message.error("A blog with this title already exists. Please use a unique title.");
+      if (
+        lower.includes("already exists") ||
+        lower.includes("duplicate") ||
+        lower.includes("slug")
+      ) {
+        message.error(t("createBlog.messages.duplicateTitle"));
       } else {
         message.error(apiMsg);
       }
@@ -78,29 +89,34 @@ const CreateBlog = ({ onCancel }) => {
         className="w-[1000px] mx-auto bg-white rounded-lg p-8"
         onSubmit={handleSubmit}
       >
-        
         <div className="mb-6">
-          <label className="block font-semibold mb-2">Blog Title</label>
+          <label className="block font-semibold mb-2">
+            {t("createBlog.form.blogTitle")}
+          </label>
           <input
             type="text"
             className="w-full border-2 border-[#f3f3f3] rounded px-3 py-2 bg-[#fafbfc] focus:outline-none focus:border-[#6033E4] text-gray-400"
-            placeholder="demo blog name"
+            placeholder={t("createBlog.form.placeholders.blogTitle")}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
           />
         </div>
         <div className="mb-6">
-          <label className="block font-semibold mb-2">Category</label>
+          <label className="block font-semibold mb-2">
+            {t("createBlog.form.category")}
+          </label>
           <input
             type="text"
             className="w-full border-2 border-[#f3f3f3] rounded px-3 py-2 bg-[#fafbfc] focus:outline-none focus:border-[#6033E4] text-gray-400"
-            placeholder="e.g. Health"
+            placeholder={t("createBlog.form.placeholders.category")}
             value={category}
             onChange={(e) => setCategory(e.target.value)}
           />
         </div>
         <div className="mb-6">
-          <label className="block font-semibold mb-2">Upload Cover Image</label>
+          <label className="block font-semibold mb-2">
+            {t("createBlog.form.uploadCoverImage")}
+          </label>
           <div className="flex items-center gap-3">
             <input
               type="file"
@@ -109,12 +125,14 @@ const CreateBlog = ({ onCancel }) => {
               className="border px-2 py-1 rounded"
             />
             <span className="text-xs text-gray-500">
-              Accepted formats: JPG, PNG
+              {t("createBlog.form.acceptedFormats")}
             </span>
           </div>
         </div>
         <div className="mb-6">
-          <label className="block font-semibold mb-2">Content</label>
+          <label className="block font-semibold mb-2">
+            {t("createBlog.form.content")}
+          </label>
           <textarea
             className="w-full border-2 border-[#f3f3f3] rounded px-3 py-2 bg-[#fafbfc] focus:outline-none focus:border-[#6033E4] min-h-[150px]"
             value={content}
@@ -127,14 +145,16 @@ const CreateBlog = ({ onCancel }) => {
             className="border-2 border-[#6033E4] text-[#6033E4] py-2 px-8 rounded font-medium hover:bg-gray-50"
             onClick={onCancel}
           >
-            Cancel
+            {t("createBlog.buttons.cancel")}
           </button>
           <button
             type="submit"
             disabled={submitting}
             className="bg-[#6033E4] disabled:opacity-60 text-white py-2 px-8 rounded font-medium hover:bg-[#2d0563]"
           >
-            {submitting ? "Publishing..." : "Publish Blog"}
+            {submitting
+              ? t("createBlog.buttons.publishing")
+              : t("createBlog.buttons.publishBlog")}
           </button>
         </div>
       </form>

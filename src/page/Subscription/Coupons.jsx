@@ -6,8 +6,10 @@ import {
   useUpdateSubscriptionPricingMutation,
 } from "../../redux/Api/manageConfigApi";
 import { handleError, handleSuccess } from "../../Toast";
+import { useTranslation } from "../../i18n/useTranslation";
 
 export default function Coupons() {
+  const { t } = useTranslation();
   // config hooks
   const { data: subConfigData, isLoading: isSubConfigLoading } =
     useGetSubscriptionConfigsQuery();
@@ -64,15 +66,19 @@ export default function Coupons() {
       <div className="mx-5 max-md:mx-3">
         {/* Simple inline config UI - subscription and loyalty side-by-side */}
         <div className="bg-white rounded-lg shadow-sm border border-[#E2E8F0] p-4 mb-4">
-          <h3 className="text-md font-semibold mb-3">Configuration</h3>
+          <h3 className="text-md font-semibold mb-3">
+            {t("subscription.coupons.configuration")}
+          </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Subscription */}
             <div className="p-3 border rounded">
-              <h4 className="font-semibold mb-2">Subscription Pricing</h4>
+              <h4 className="font-semibold mb-2">
+                {t("subscription.coupons.subscriptionPricing")}
+              </h4>
 
               <div className="mb-3 text-sm">
                 <div>
-                  User:{" "}
+                  {t("subscription.coupons.user")}:{" "}
                   <strong>
                     {userConfig?.formattedPrice ??
                       userConfig?.monthlyPrice ??
@@ -81,11 +87,11 @@ export default function Coupons() {
                   ({userConfig?.currency ?? "-"})
                 </div>
                 <div>
-                  User duration (days):{" "}
+                  {t("subscription.coupons.userDurationDays")}:{" "}
                   <strong>{userConfig?.durationDays ?? "-"}</strong>
                 </div>
                 <div className="mt-2">
-                  Provider:{" "}
+                  {t("subscription.coupons.provider")}:{" "}
                   <strong>
                     {providerConfig?.formattedPrice ??
                       providerConfig?.monthlyPrice ??
@@ -94,54 +100,66 @@ export default function Coupons() {
                   ({providerConfig?.currency ?? "-"})
                 </div>
                 <div>
-                  Provider duration (days):{" "}
+                  {t("subscription.coupons.providerDurationDays")}:{" "}
                   <strong>{providerConfig?.durationDays ?? "-"}</strong>
                 </div>
                 <div className="mt-2 text-xs text-gray-500">
-                  User features: {userConfig?.features?.length ?? 0} • Provider
-                  features: {providerConfig?.features?.length ?? 0}
+                  {t("subscription.coupons.userFeatures")}:{" "}
+                  {userConfig?.features?.length ?? 0} •{" "}
+                  {t("subscription.coupons.providerFeatures")}:{" "}
+                  {providerConfig?.features?.length ?? 0}
                 </div>
               </div>
               <div className="grid grid-cols-1 gap-2 mb-3">
                 <label className="text-xs text-gray-600">
-                  User monthly price ({userConfig?.currency ?? ""})
+                  {t("subscription.coupons.labels.userMonthlyPrice")} (
+                  {userConfig?.currency ?? ""})
                 </label>
                 <input
                   type="number"
                   step="0.01"
                   className="border p-2 rounded"
-                  placeholder="User monthlyPrice"
+                  placeholder={t(
+                    "subscription.coupons.placeholders.userMonthlyPrice"
+                  )}
                   value={userMonthlyPrice}
                   onChange={(e) => setUserMonthlyPrice(e.target.value)}
                 />
                 <label className="text-xs text-gray-600">
-                  User duration (days)
+                  {t("subscription.coupons.labels.userDuration")}
                 </label>
                 <input
                   type="number"
                   className="border p-2 rounded"
-                  placeholder="User durationDays"
+                  placeholder={t(
+                    "subscription.coupons.placeholders.userDurationDays"
+                  )}
                   value={userDurationDays}
                   onChange={(e) => setUserDurationDays(e.target.value)}
                 />
                 <label className="text-xs text-gray-600">
-                  Provider monthly price ({providerConfig?.currency ?? ""})
+                  {t("subscription.coupons.labels.providerMonthlyPrice")} (
+                  {providerConfig?.currency ?? ""})
                 </label>
                 <input
                   type="number"
                   step="0.01"
                   className="border p-2 rounded"
-                  placeholder="Provider monthlyPrice"
+                  placeholder={t(
+                    "subscription.coupons.placeholders.providerMonthlyPrice"
+                  )}
                   value={provMonthlyPrice}
                   onChange={(e) => setProvMonthlyPrice(e.target.value)}
                 />
                 <label className="text-xs text-gray-600">
-                  Provider duration (days)
+                  {t("subscription.coupons.labels.providerDuration")}
                 </label>
                 <input
                   type="number"
                   className="border p-2 rounded"
-                  placeholder="Provider durationDays"
+                  placeholder={t(
+                    "subscription.coupons.placeholders.providerDurationDays"
+                  )}
                   value={provDurationDays}
                   onChange={(e) => setProvDurationDays(e.target.value)}
                 />
@@ -162,37 +180,46 @@ export default function Coupons() {
                         },
                       };
                       await updateSubscriptionPricing(body).unwrap();
-                      handleSuccess("Subscription pricing updated");
+                      handleSuccess(
+                        t("subscription.coupons.messages.subscriptionUpdated")
+                      );
                     } catch (err) {
-                      handleError(err?.data?.message || "Update failed");
+                      handleError(
+                        err?.data?.message ||
+                          t("subscription.coupons.messages.updateFailed")
+                      );
                     }
                   }}
                   disabled={isUpdatingSub}
                 >
-                  {isUpdatingSub ? "Saving..." : "Save"}
+                  {isUpdatingSub
+                    ? t("subscription.coupons.buttons.saving")
+                    : t("subscription.coupons.buttons.save")}
                 </button>
               </div>
             </div>
 
             {/* Loyalty */}
             <div className="p-3 border rounded">
-              <h4 className="font-semibold mb-2">Loyalty Settings</h4>
-             
+              <h4 className="font-semibold mb-2">
+                {t("subscription.coupons.loyaltySettings")}
+              </h4>
+
               <div className="mb-3 text-sm">
                 <div>
-                  Premium booking req:{" "}
+                  {t("subscription.coupons.premiumBookingReq")}:{" "}
                   <strong>
                     {loyaltyData?.bookingRequirements?.premiumMembers ?? "-"}
                   </strong>
                 </div>
                 <div>
-                  Non-premium booking req:{" "}
+                  {t("subscription.coupons.nonPremiumBookingReq")}:{" "}
                   <strong>
                     {loyaltyData?.bookingRequirements?.nonPremiumMembers ?? "-"}
                   </strong>
                 </div>
                 <div>
-                  Coupon discount %:{" "}
+                  {t("subscription.coupons.couponDiscountPercent")}:{" "}
                   <strong>
                     {loyaltyData?.couponSettings?.discountPercentage ?? "-"}
                   </strong>
@@ -200,33 +227,39 @@ export default function Coupons() {
               </div>
               <div className="grid grid-cols-1 gap-2 mb-3">
                 <label className="text-xs text-gray-600">
-                  Premium members (booking requirement)
+                  {t("subscription.coupons.labels.premiumMembers")}
                 </label>
                 <input
                   type="number"
                   className="border p-2 rounded"
-                  placeholder="Premium members"
+                  placeholder={t(
+                    "subscription.coupons.placeholders.premiumMembers"
+                  )}
                   value={premiumReq}
                   onChange={(e) => setPremiumReq(e.target.value)}
                 />
                 <label className="text-xs text-gray-600">
-                  Non-premium members (booking requirement)
+                  {t("subscription.coupons.labels.nonPremiumMembers")}
                 </label>
                 <input
                   type="number"
                   className="border p-2 rounded"
-                  placeholder="Non-premium members"
+                  placeholder={t(
+                    "subscription.coupons.placeholders.nonPremiumMembers"
+                  )}
                   value={nonPremiumReq}
                   onChange={(e) => setNonPremiumReq(e.target.value)}
                 />
                 <label className="text-xs text-gray-600">
-                  Coupon discount %
+                  {t("subscription.coupons.labels.couponDiscount")}
                 </label>
                 <input
                   type="number"
                   step="0.01"
                   className="border p-2 rounded"
-                  placeholder="Discount %"
+                  placeholder={t(
+                    "subscription.coupons.placeholders.discountPercent"
+                  )}
                   value={discountPercent}
                   onChange={(e) => setDiscountPercent(e.target.value)}
                 />
@@ -246,14 +279,21 @@ export default function Coupons() {
                         },
                       };
                       await updateLoyaltyConfig(body).unwrap();
-                      handleSuccess("Loyalty config updated");
+                      handleSuccess(
+                        t("subscription.coupons.messages.loyaltyUpdated")
+                      );
                     } catch (err) {
-                      handleError(err?.data?.message || "Update failed");
+                      handleError(
+                        err?.data?.message ||
+                          t("subscription.coupons.messages.updateFailed")
+                      );
                     }
                   }}
                   disabled={isUpdatingLoyalty}
                 >
-                  {isUpdatingLoyalty ? "Saving..." : "Save"}
+                  {isUpdatingLoyalty
+                    ? t("subscription.coupons.buttons.saving")
+                    : t("subscription.coupons.buttons.save")}
                 </button>
               </div>
             </div>

@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   resetToken: null,
+  email: null,
 };
 
 const resetPasswordSlice = createSlice({
@@ -14,8 +15,18 @@ const resetPasswordSlice = createSlice({
     clearResetToken: (state) => {
       state.resetToken = null;
     },
+    setResetEmail: (state, action) => {
+      state.email = action.payload;
+    },
+    clearResetEmail: (state) => {
+      state.email = null;
+    },
+    clearResetData: (state) => {
+      state.resetToken = null;
+      state.email = null;
+    },
   },
 });
 
-export const { setResetToken, clearResetToken } = resetPasswordSlice.actions;
+export const { setResetToken, clearResetToken, setResetEmail, clearResetEmail, clearResetData } = resetPasswordSlice.actions;
 export default resetPasswordSlice.reducer;

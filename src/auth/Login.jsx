@@ -62,12 +62,16 @@ function Login() {
       try {
         if (accessToken) {
           const enc = encodeURIComponent(accessToken);
-          document.cookie = `accessToken=${enc}; ${cookieAge ? `Max-Age=${cookieAge}; ` : ""}Path=/; SameSite=Lax`;
+          document.cookie = `accessToken=${enc}; ${
+            cookieAge ? `Max-Age=${cookieAge}; ` : ""
+          }Path=/; SameSite=Lax`;
           localStorage.setItem("accessToken", accessToken);
         }
         if (refreshToken) {
           const encR = encodeURIComponent(refreshToken);
-          document.cookie = `refreshToken=${encR}; ${cookieAge ? `Max-Age=${cookieAge}; ` : ""}Path=/; SameSite=Lax`;
+          document.cookie = `refreshToken=${encR}; ${
+            cookieAge ? `Max-Age=${cookieAge}; ` : ""
+          }Path=/; SameSite=Lax`;
           localStorage.setItem("refreshToken", refreshToken);
         }
       } catch {}
@@ -125,9 +129,7 @@ function Login() {
           </h2>
         </div>
         <div className="max-w-sm md:max-w-xl items-center mx-auto mt-5">
-          {error && (
-            <div className="mb-3 text-red-600 text-sm">{errorMsg}</div>
-          )}
+          {error && <div className="mb-3 text-red-600 text-sm">{errorMsg}</div>}
           <form onSubmit={handleSubmit} className="space-y-4 md:space-y-5">
             <div className="w-full">
               <label className="text-base md:text-lg ipad-landscape:text-xl text-gray-800 mb-2 flex justify-start text-start">

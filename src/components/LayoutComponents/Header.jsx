@@ -6,9 +6,12 @@ import { HiOutlineBell, HiOutlineChatAlt, HiOutlineUser } from "react-icons/hi";
 import { Link, useNavigate } from "react-router-dom";
 import { useGetAdminNotificationsQuery } from "../../redux/Api/notificationApi";
 import { useGetAdminMeQuery } from "../../redux/Api/adminApi";
+import LanguageSwitcher from "../LanguageSwitcher";
+import { useTranslation } from "../../i18n";
 
 const Header = ({ sidebarOpen, setSidebarOpen }) => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { data, isLoading } = useGetAdminNotificationsQuery({ page: 1, limit: 20 });
   const items = useMemo(() => {
     const arr = Array.isArray(data?.items)
@@ -97,7 +100,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
   const notifContent = (
     <div className="p-6 pt-4 pb-6 rounded-lg bg-white w-[500px] mt-8">
       <h2 className="text-center text-[#6033E4] text-2xl font-bold mb-2">
-        Notifications
+        {t('header.notifications')}
       </h2>
       <div className="border-b border-[#013666] mb-4"></div>
       <div className="flex flex-col gap-3 mb-6 max-h-[250px] overflow-y-auto">
@@ -128,7 +131,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
         className="w-full bg-[#6033E4] text-white font-semibold py-2 rounded-lg text-lg"
         onClick={handleLoadMore}
       >
-        Load More
+        {t('header.loadMore')}
       </button>
     </div>
   );
@@ -156,17 +159,18 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
 
             <div className="md:flex flex-col min-w-0">
               <h1 className="text-primary text-xl md:text-xl font-bold leading-tight mt-6">
-                Welcome, {fullname}
+                {t('header.welcome', { name: fullname })}
               </h1>
               <p className="text-primary text-xs md:text-sm font-semibold -mt-1">
-                Have a nice day!
+                {t('header.haveNiceDay')}
               </p>
             </div>
           </div>
 
           {/* Right Section */}
           <div className="flex items-center gap-3 max-md:gap-2 pr-2 shrink-0">
-          
+            {/* Language Switcher */}
+            <LanguageSwitcher size="medium" />
 
             {/* Notification */}
             <Popover

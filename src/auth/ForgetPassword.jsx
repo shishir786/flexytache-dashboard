@@ -1,14 +1,17 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import BrandLogo from "../shared/BrandLogo";
 import LoginLogo from "../assets/header/logo.png";
 import { useForgotPasswordMutation } from "../redux/Api/adminApi";
+import { setResetEmail } from "../redux/slices/resetPasswordSlice";
 import { toast } from "react-toastify";
 
 function ForgetPassword() {
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const [forgotPassword, { isLoading }] = useForgotPasswordMutation();
 
   const validateEmail = (email) => {
@@ -18,16 +21,16 @@ function ForgetPassword() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     // Reset error
     setEmailError("");
-    
+
     // Validate email
     if (!email) {
       setEmailError("Email is required");
       return;
     }
-    
+
     if (!validateEmail(email)) {
       setEmailError("Please enter a valid email address");
       return;
@@ -35,17 +38,22 @@ function ForgetPassword() {
 
     try {
       const response = await forgotPassword({ email }).unwrap();
-      
+
       if (response?.success) {
-        toast.success(response.message || 'Verification code has been sent to your email');
+        // Store email in Redux store
+        dispatch(setResetEmail(email));
+
+        toast.success(
+          response.message || "Verification code has been sent to your email"
+        );
         // Navigate to verification page with email
         navigate("/verify-mail", { state: { email } });
       } else {
-        toast.error(response?.message || 'Failed to send verification code');
+        toast.error(response?.message || "Failed to send verification code");
       }
     } catch (error) {
-      console.error('Forgot password error:', error);
-      const errorMsg = error?.data?.message || 'Failed to process your request';
+      console.error("Forgot password error:", error);
+      const errorMsg = error?.data?.message || "Failed to process your request";
       toast.error(errorMsg);
     }
   };
@@ -76,7 +84,7 @@ function ForgetPassword() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@gmail.com"
                 className={`w-full px-5 py-3 bg-white text-gray-600 border-2 rounded-md outline-none mt-3 placeholder:text-gray-600 ${
-                  emailError ? 'border-red-500' : 'border-gray-200'
+                  emailError ? "border-red-500" : "border-gray-200"
                 }`}
                 disabled={isLoading}
               />
@@ -93,7 +101,7 @@ function ForgetPassword() {
                 disabled={isLoading}
                 className="whitespace-nowrap w-full bg-[#6033E4] text-white font-semibold py-3 rounded-lg shadow-lg cursor-pointer mt-5 disabled:opacity-70"
               >
-                {isLoading ? 'Sending...' : 'Continue'}
+                {isLoading ? "Sending..." : "Continue"}
               </button>
             </div>
           </form>

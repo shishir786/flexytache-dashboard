@@ -4,8 +4,10 @@ import "react-quill/dist/quill.snow.css";
 import PageHeading from "../../shared/PageHeading";
 import { message } from "antd";
 import { useGetAdminPrivacyPolicyQuery, useUpdateAdminPrivacyPolicyMutation } from "../../redux/Api/settingApi";
+import { useTranslation } from "../../i18n/useTranslation";
 
 function PrivacyPolicy() {
+  const { t } = useTranslation();
   const [content, setContent] = useState("");
   const { data: policy, isLoading } = useGetAdminPrivacyPolicyQuery();
   const [updatePolicy, { isLoading: saving }] = useUpdateAdminPrivacyPolicyMutation();
@@ -32,13 +34,13 @@ function PrivacyPolicy() {
   const handleSave = async () => {
     try {
       await updatePolicy({ content }).unwrap();
-      message.success("Privacy Policy updated successfully");
+      message.success(t("settings.privacyPolicy.updateSuccess"));
     } catch (err) {
       const data = err?.data;
       const msg =
         typeof data === "string" && data.trim()
           ? data
-          : data?.message || err?.error || "Failed to update Privacy Policy";
+          : data?.message || err?.error || t("settings.privacyPolicy.updateFailed");
       message.error(msg);
     }
   };
@@ -47,13 +49,13 @@ function PrivacyPolicy() {
     <div>
       {/* Header */}
       <div className="rounded-t-lg mt-5 bg-[#6033E4] text-white py-3 flex flex-row justify-between items-center mx-5 px-5">
-        <PageHeading title="Privacy Policy" />
+        <PageHeading title={t("settings.privacyPolicy.title")} />
       </div>
 
       {/* Editor */}
       <div className="mx-5 bg-white rounded-b-lg shadow p-5 h-full">
         {isLoading ? (
-          <div className="text-sm text-gray-500">Loading...</div>
+          <div className="text-sm text-gray-500">{t("settings.privacyPolicy.loading")}</div>
         ) : null}
         <ReactQuill
           style={{ minHeight: "400px", fontSize: "18px" }}
@@ -74,28 +76,14 @@ function PrivacyPolicy() {
 
       {/* Upload + Save */}
       <div className="text-center mx-5 py-5">
-        <div className="mt-6 flex items-center gap-3 justify-center">
-          {/* Upload Button */}
-          <label
-            htmlFor="file-upload"
-            className="flex items-center px-4 py-2 bg-gray-100 border rounded-lg cursor-pointer hover:bg-gray-200"
-          >
-            Upload your image
-            <input
-              id="file-upload"
-              type="file"
-              accept="image/png, image/jpeg"
-              className="hidden"
-              onChange={handleImageUpload}
-            />
-          </label>
+        <div className="mt-6 flex items-center justify-center">
 
           {/* Save Button */}
           <button
             onClick={handleSave}
             className="bg-[#6033E4] text-white font-semibold px-6 py-2 rounded transition duration-200 hover:bg-[#0250a3]"
           >
-            Save changes
+            {t("settings.privacyPolicy.saveChanges")}
           </button>
         </div>
       </div>

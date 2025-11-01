@@ -1,0 +1,708 @@
+{
+  "header": {
+    "welcome": "Welcome, {name}",
+    "haveNiceDay": "Have a nice day!",
+    "notifications": "Notifications",
+    "loadMore": "Load More"
+  },
+  "dashboard": {
+    "totalUsers": "Total Users",
+    "totalProviders": "Total Providers",
+    "userRatio": "User Ratio",
+    "recentUsers": "Recent Users",
+    "blockConfirmTitle": "Are you sure you want to block ?",
+    "yesBlock": "Yes, Block",
+    "noBlock": "No, Don't Block"
+  },
+  "feedback": {
+    "title": "Feedback",
+    "userFeedback": "User Feedback",
+    "noFeedbackYet": "No feedback yet."
+  },
+  "recentUsers": {
+    "sId": "S.ID",
+    "fullName": "Full Name",
+    "email": "Email",
+    "phoneNo": "Phone No",
+    "userType": "User Type",
+    "joinedDate": "Joined Date",
+    "action": "Action",
+    "close": "Close",
+    "blockConfirmTitle": "Are you sure you want to block?",
+    "yesBlock": "Yes, Block",
+    "noBlock": "No, Don't Block",
+    "phone": "Phone",
+    "userId": "User ID"
+  },
+  "userRatio": {
+    "users": "Users",
+    "months": {
+      "jan": "Jan",
+      "feb": "Feb",
+      "mar": "Mar",
+      "apr": "Apr",
+      "may": "May",
+      "june": "June",
+      "july": "July",
+      "aug": "Aug",
+      "sep": "Sep",
+      "oct": "Oct",
+      "nov": "Nov",
+      "dec": "Dec"
+    }
+  },
+  "sidebar": {
+    "navigation": {
+      "dashboard": "Dashboard",
+      "users": "Users",
+      "admins": "Admins",
+      "earnings": "Earnings",
+      "payouts": "Payouts",
+      "subscriptions": "Subscriptions",
+      "categories": "Categories",
+      "blogs": "Blogs",
+      "createAdmin": "Create Admin",
+      "report": "Report",
+      "settings": "Settings"
+    },
+    "logOut": "Log Out",
+    "logoutConfirmTitle": "Are you sure you want to log out?",
+    "cancel": "Cancel",
+    "yesLogOut": "Yes, Log Out",
+    "loggingOut": "Logging out..."
+  },
+  "blog": {
+    "title": "Blog",
+    "createBlog": "+ Create Blog"
+  },
+  "blogData": {
+    "table": {
+      "sId": "S.ID",
+      "blog": "Blog",
+      "excerpt": "Excerpt",
+      "uploadDate": "Upload Date",
+      "action": "Action"
+    },
+    "pagination": {
+      "showing": "SHOWING",
+      "of": "OF"
+    },
+    "deleteModal": {
+      "title": "Do you want to Remove this Category?",
+      "cancel": "Cancel",
+      "confirm": "Yes, Confirm"
+    },
+    "editModal": {
+      "blogTitle": "Blog Title",
+      "category": "Category",
+      "content": "Content",
+      "blogImage": "Blog Image",
+      "uploadImage": "Upload Image",
+      "clickToChoose": "Click to choose a file",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving...",
+      "placeholders": {
+        "blogTitle": "Blog title",
+        "category": "e.g. Health",
+        "content": "Write content"
+      }
+    }
+  },
+  "createBlog": {
+    "form": {
+      "blogTitle": "Blog Title",
+      "category": "Category",
+      "uploadCoverImage": "Upload Cover Image",
+      "content": "Content",
+      "acceptedFormats": "Accepted formats: JPG, PNG",
+      "placeholders": {
+        "blogTitle": "demo blog name",
+        "category": "e.g. Health"
+      }
+    },
+    "buttons": {
+      "cancel": "Cancel",
+      "publishBlog": "Publish Blog",
+      "publishing": "Publishing..."
+    },
+    "messages": {
+      "titleContentRequired": "Title and content are required",
+      "blogCreatedSuccess": "Blog created successfully",
+      "duplicateTitle": "A blog with this title already exists. Please use a unique title.",
+      "createFailed": "Failed to create blog"
+    }
+  },
+  "category": {
+    "title": "Category",
+    "addCategory": "+ Add Category",
+    "table": {
+      "sId": "S.ID",
+      "categoryName": "Category Name",
+      "categoryImage": "Category Image/Icon",
+      "action": "Action"
+    },
+    "pagination": {
+      "showing": "SHOWING",
+      "of": "OF"
+    },
+    "deleteModal": {
+      "title": "Do you want to Remove this Category?",
+      "cancel": "Cancel",
+      "confirm": "Yes, Confirm"
+    },
+    "addModal": {
+      "serviceType": "Service Type",
+      "categoryImage": "Category Image/Icon",
+      "sortOrder": "Sort Order",
+      "uploadImage": "Upload Image",
+      "cancel": "Cancel",
+      "save": "Save",
+      "placeholders": {
+        "categoryName": "Category name",
+        "sortOrder": "Sort order"
+      }
+    },
+    "editModal": {
+      "serviceType": "Service Type",
+      "categoryImage": "Category Image/Icon",
+      "sortOrder": "Sort Order",
+      "uploadImage": "Upload Image",
+      "cancel": "Cancel",
+      "save": "Save",
+      "placeholders": {
+        "categoryName": "Category name",
+        "sortOrder": "Sort order"
+      }
+    }
+  },
+  "earning": {
+    "title": "Earnings",
+    "stats": {
+      "averageTransaction": "Average Transaction",
+      "currentMonthRevenue": "Current Month Revenue",
+      "totalRevenue": "Total Revenue"
+    },
+    "buttons": {
+      "configurePointsPrices": "Configure Points Prices",
+      "transactions": "Transactions",
+      "payouts": "Payouts"
+    },
+    "filters": {
+      "date": "Date"
+    },
+    "chart": {
+      "yearlyRevenue": "Yearly Revenue ({year})",
+      "revenue": "Revenue",
+      "transactions": "Transactions"
+    },
+    "payout": {
+      "table": {
+        "sId": "S.ID",
+        "fullName": "Full Name",
+        "method": "Method",
+        "points": "Points",
+        "amount": "Amount",
+        "date": "Date",
+        "action": "Action"
+      },
+      "status": {
+        "approve": "Approve",
+        "decline": "Decline",
+        "approved": "Approved",
+        "declined": "Declined",
+        "pending": "Pending"
+      },
+      "pagination": {
+        "page": "Page",
+        "of": "of",
+        "total": "Total"
+      },
+      "viewModal": {
+        "title": "Payout Details",
+        "requestedBy": "Requested by",
+        "paymentMethod": "Payment Method",
+        "payoutAmount": "Payout amount",
+        "date": "Date",
+        "points": "Points",
+        "status": "Status",
+        "close": "Close"
+      },
+      "approveModal": {
+        "title": "Payout Request",
+        "requestedBy": "Requested by",
+        "paymentMethod": "Payment Method",
+        "payoutAmount": "Payout amount",
+        "date": "Date",
+        "email": "Email",
+        "cancel": "Cancel",
+        "approve": "Approve"
+      }
+    },
+    "table": {
+      "headers": {
+        "no": "No",
+        "name": "Name",
+        "type": "Type",
+        "amount": "Amount",
+        "date": "Date",
+        "action": "Action"
+      },
+      "types": {
+        "subscription": "Subscription",
+        "pointsPurchase": "Points Purchase"
+      },
+      "noTransactions": "No transactions to display.",
+      "pagination": {
+        "page": "Page",
+        "of": "of",
+        "total": "Total"
+      },
+      "modal": {
+        "title": "Transaction Details",
+        "transactionId": "Transaction ID",
+        "transactionType": "Transaction Type",
+        "date": "Date",
+        "name": "Name",
+        "email": "Email",
+        "amount": "Amount",
+        "cancel": "Cancel",
+        "downloadInvoice": "Download Invoice"
+      },
+      "messages": {
+        "preparingInvoice": "Preparing invoice...",
+        "invoiceDownloaded": "Invoice downloaded",
+        "downloadFailed": "Failed to download invoice"
+      }
+    }
+  },
+  "notification": {
+    "noNotifications": "No notifications"
+  },
+  "payouts": {
+    "title": "Payouts",
+    "pointRateConfiguration": "Point Rate Configuration",
+    "filters": {
+      "all": "All",
+      "pending": "Pending",
+      "completed": "Completed",
+      "rejected": "Rejected"
+    },
+    "table": {
+      "sId": "S.ID",
+      "fullName": "Full Name",
+      "method": "Method",
+      "points": "Points",
+      "amount": "Amount",
+      "date": "Date",
+      "action": "Action"
+    },
+    "status": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "approving": "Approving...",
+      "rejecting": "Rejecting..."
+    },
+    "pagination": {
+      "page": "Page",
+      "of": "of",
+      "total": "Total"
+    },
+    "viewModal": {
+      "title": "Payout Details",
+      "requestId": "Request ID",
+      "requestedPoints": "Requested Points",
+      "amount": "Amount",
+      "paymentMethod": "Payment Method",
+      "requestedAt": "Requested At",
+      "status": "Status",
+      "close": "Close",
+      "loading": "Loading..."
+    },
+    "rejectModal": {
+      "title": "Reject Payout",
+      "reason": "Please provide a reason for rejection:",
+      "placeholder": "Rejection reason",
+      "cancel": "Cancel",
+      "reject": "Reject",
+      "rejecting": "Rejecting..."
+    },
+    "pointRateModal": {
+      "title": "Point Rate Configuration",
+      "currentValue": "Current value:",
+      "newRate": "New rate",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving...",
+      "loading": "Loading..."
+    },
+    "messages": {
+      "payoutApproved": "Payout approved",
+      "payoutRejected": "Payout rejected",
+      "pointRateUpdated": "Point rate updated",
+      "approveFailed": "Failed to approve payout",
+      "rejectFailed": "Failed to reject payout",
+      "updateFailed": "Failed to update point rate",
+      "invalidRate": "Invalid rate"
+    }
+  },
+  "report": {
+    "title": "Report",
+    "table": {
+      "sId": "S.ID",
+      "reportFrom": "Report From",
+      "reportReason": "Report Reason",
+      "reportTo": "Report TO",
+      "status": "Status",
+      "dateTime": "Date & Time",
+      "action": "Action"
+    },
+    "pagination": {
+      "showing": "SHOWING",
+      "of": "OF"
+    },
+    "status": {
+      "resolved": "Resolved",
+      "pending": "Pending"
+    },
+    "blockModal": {
+      "title": "Block User",
+      "message": "Are you sure you want to block this user? This action cannot be undone.",
+      "block": "Block",
+      "cancel": "Cancel"
+    },
+    "resolveModal": {
+      "title": "Resolution Details",
+      "resolutionNotes": "Resolution Notes",
+      "resolutionType": "Resolution Type",
+      "penaltyAction": "Penalty or Action Taken (Optional)",
+      "notifyReporter": "Notify Reporter by Email",
+      "notifyReported": "Notify Reported User by Email",
+      "resolveClose": "Resolve & Close Report",
+      "resolving": "Resolving...",
+      "cancel": "Cancel",
+      "placeholders": {
+        "notes": "Describe the action taken to resolve this report...",
+        "penalty": "e.g., 7-day suspension, content removal"
+      },
+      "resolutionTypes": {
+        "select": "Select resolution type",
+        "warningIssued": "Warning Issued",
+        "suspension": "Suspension",
+        "contentRemoval": "Content Removal",
+        "other": "Other"
+      }
+    },
+    "detailModal": {
+      "reportId": "Report ID",
+      "submissionDateTime": "Submission Date & Time",
+      "category": "Category",
+      "reporter": "Reporter",
+      "reportedUser": "Reported User",
+      "reportDescription": "Report Description"
+    }
+  },
+  "settings": {
+    "aboutUs": {
+      "title": "About Us",
+      "loading": "Loading...",
+      "saveChanges": "Save changes",
+      "updateSuccess": "About Us updated successfully",
+      "updateFailed": "Failed to update About Us"
+    },
+    "privacyPolicy": {
+      "title": "Privacy Policy",
+      "loading": "Loading...",
+      "saveChanges": "Save changes",
+      "updateSuccess": "Privacy Policy updated successfully",
+      "updateFailed": "Failed to update Privacy Policy"
+    },
+    "termsCondition": {
+      "title": "Terms & Condition",
+      "loading": "Loading...",
+      "saveChanges": "Save changes",
+      "updateSuccess": "Terms & Conditions updated successfully",
+      "updateFailed": "Failed to update Terms & Conditions"
+    },
+    "editProfile": {
+      "userName": "User Name",
+      "email": "Email",
+      "contactNo": "Contact No",
+      "placeholders": {
+        "fullName": "Enter full name",
+        "email": "Email",
+        "phone": "Enter phone without country code"
+      },
+      "updateProfile": "Update profile",
+      "saving": "Saving...",
+      "updateSuccess": "Profile updated successfully",
+      "updateFailed": "Failed to update profile",
+      "invalidPhone": "Contact number must be a valid French mobile number (06/07 or +33 6/7 format)"
+    },
+    "profile": {
+      "title": "Profile",
+      "editProfile": "Edit Profile",
+      "imageUpdateSuccess": "Profile image updated",
+      "imageUpdateFailed": "Failed to update image"
+    },
+    "settings": {
+      "title": "Settings",
+      "changePassword": "Change Password",
+      "privacyPolicy": "Privacy Policy",
+      "termsConditions": "Terms & Conditions",
+      "aboutUs": "About Us"
+    }
+  },
+  "subscription": {
+    "client": {
+      "table": {
+        "sId": "S.ID",
+        "user": "User",
+        "email": "Email",
+        "status": "Status",
+        "plan": "Plan",
+        "joined": "Joined"
+      },
+      "status": {
+        "paid": "Paid",
+        "inactive": "Inactive"
+      },
+      "plans": {
+        "premium": "Premium",
+        "free": "Free"
+      },
+      "noUsersFound": "No users found.",
+      "pagination": {
+        "showing": "SHOWING",
+        "of": "OF"
+      }
+    },
+    "coupons": {
+      "configuration": "Configuration",
+      "subscriptionPricing": "Subscription Pricing",
+      "loyaltySettings": "Loyalty Settings",
+      "user": "User",
+      "provider": "Provider",
+      "userDurationDays": "User duration (days)",
+      "providerDurationDays": "Provider duration (days)",
+      "userFeatures": "User features",
+      "providerFeatures": "Provider features",
+      "premiumBookingReq": "Premium booking req",
+      "nonPremiumBookingReq": "Non-premium booking req",
+      "couponDiscountPercent": "Coupon discount %",
+      "labels": {
+        "userMonthlyPrice": "User monthly price",
+        "userDuration": "User duration (days)",
+        "providerMonthlyPrice": "Provider monthly price",
+        "providerDuration": "Provider duration (days)",
+        "premiumMembers": "Premium members (booking requirement)",
+        "nonPremiumMembers": "Non-premium members (booking requirement)",
+        "couponDiscount": "Coupon discount %"
+      },
+      "placeholders": {
+        "userMonthlyPrice": "User monthlyPrice",
+        "userDurationDays": "User durationDays",
+        "providerMonthlyPrice": "Provider monthlyPrice",
+        "providerDurationDays": "Provider durationDays",
+        "premiumMembers": "Premium members",
+        "nonPremiumMembers": "Non-premium members",
+        "discountPercent": "Discount %"
+      },
+      "buttons": {
+        "save": "Save",
+        "saving": "Saving..."
+      },
+      "messages": {
+        "subscriptionUpdated": "Subscription pricing updated",
+        "loyaltyUpdated": "Loyalty config updated",
+        "updateFailed": "Update failed"
+      }
+    },
+    "provider": {
+      "table": {
+        "sId": "S.ID",
+        "user": "User",
+        "email": "Email",
+        "status": "Status",
+        "plan": "Plan",
+        "joined": "Joined"
+      },
+      "status": {
+        "paid": "Paid",
+        "inactive": "Inactive"
+      },
+      "plans": {
+        "premium": "Premium",
+        "free": "Free"
+      },
+      "noProvidersFound": "No providers found.",
+      "pagination": {
+        "showing": "SHOWING",
+        "of": "OF"
+      }
+    },
+    "main": {
+      "title": "Subscriptions",
+      "searchPlaceholder": "Search Subscribers",
+      "tabs": {
+        "clients": "Clients",
+        "providers": "Providers",
+        "manageConfigurations": "Manage Configurations"
+      }
+    }
+  },
+  "users": {
+    "title": "User List",
+    "searchPlaceholder": "Search User",
+    "exportProviders": "Export Providers",
+    "exportUsers": "Export Users",
+    "exporting": "Exporting...",
+    "clients": "Clients",
+    "providers": "Providers",
+    "table": {
+      "no": "No",
+      "userName": "User Name",
+      "phoneNumber": "Phone Number",
+      "joinedDate": "Joined Date",
+      "email": "Email",
+      "action": "Action"
+    }
+  },
+  "admins": {
+    "title": "All Admins",
+    "createAdmin": "Create Admin",
+    "table": {
+      "admin": "Admin",
+      "email": "Email",
+      "role": "Role",
+      "actions": "Actions"
+    },
+    "roles": {
+      "admin": "Admin",
+      "moderator": "Moderator"
+    },
+    "messages": {
+      "failedToLoad": "Failed to load admins.",
+      "noAdmins": "No admins to display.",
+      "updateSuccess": "Admin updated successfully.",
+      "updateFailed": "Failed to update admin.",
+      "deleteSuccess": "Admin deleted successfully.",
+      "deleteFailed": "Failed to delete admin."
+    },
+    "editModal": {
+      "title": "Edit Admin",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving..."
+    },
+    "deleteModal": {
+      "title": "Confirm Delete",
+      "message": "Are you sure you want to delete {name}?",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "deleting": "Deleting..."
+    }
+  },
+  "client": {
+    "table": {
+      "no": "No",
+      "userName": "User Name",
+      "phoneNumber": "Phone Number",
+      "joinedDate": "Joined Date",
+      "email": "Email",
+      "premium": "Premium",
+      "action": "Action"
+    },
+    "premium": {
+      "yes": "Yes",
+      "no": "No"
+    },
+    "viewModal": {
+      "phone": "Phone",
+      "joined": "Joined",
+      "premium": "Premium"
+    },
+    "deleteModal": {
+      "title": "Delete User",
+      "message": "Are you sure you want to delete this user?",
+      "delete": "Delete"
+    }
+  },
+  "provider": {
+    "table": {
+      "no": "No",
+      "providerName": "Provider Name",
+      "phoneNumber": "Phone Number",
+      "email": "Email",
+      "premium": "Premium",
+      "joinedDate": "Joined Date",
+      "action": "Action"
+    },
+    "premium": {
+      "yes": "Yes",
+      "no": "No"
+    },
+    "viewModal": {
+      "phone": "Phone",
+      "joined": "Joined",
+      "premium": "Premium"
+    },
+    "deleteModal": {
+      "title": "Delete Provider",
+      "message": "Are you sure you want to delete this provider?",
+      "delete": "Delete"
+    }
+  },
+  "createAdmin": {
+    "title": "Create Admin",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "createPassword": "Create Password",
+      "adminLevel": "Admin Level",
+      "placeholders": {
+        "name": "jhon-doe",
+        "email": "abc@gmail.com..",
+        "password": "********",
+        "selectLevel": "Select level"
+      }
+    },
+    "adminLevels": {
+      "admin": "Admin",
+      "moderator": "Moderator"
+    },
+    "buttons": {
+      "createAdmin": "Create Admin",
+      "creating": "Creating..."
+    },
+    "messages": {
+      "fillAllFields": "Please fill all required fields.",
+      "passwordMinLength": "Password must be at least 6 characters.",
+      "createSuccess": "Admin created successfully.",
+      "createFailed": "Failed to create admin."
+    }
+  },
+  "changePassword": {
+    "title": "Change Password",
+    "form": {
+      "currentPassword": "Current Password",
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm Password",
+      "placeholder": "**********"
+    },
+    "buttons": {
+      "save": "Save"
+    }
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit"
+  }
+}

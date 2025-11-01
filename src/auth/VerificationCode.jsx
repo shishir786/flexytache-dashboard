@@ -1,8 +1,11 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { useVerifyResetOtpMutation } from "../redux/Api/adminApi";
+import {
+  useVerifyResetOtpMutation,
+  useResendResetOtpMutation,
+} from "../redux/Api/adminApi";
 import { toast } from "react-toastify";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { setResetToken } from "../redux/slices/resetPasswordSlice";
 import LoginLogo from "../assets/header/logo.png";
 
@@ -13,16 +16,23 @@ function VerificationCode() {
   const location = useLocation();
   const dispatch = useDispatch();
   const [verifyOtp, { isLoading }] = useVerifyResetOtpMutation();
+  const [resendResetOtp, { isLoading: isResending }] =
+    useResendResetOtpMutation();
 
-  // Get email from location state
+  // Get email from Redux store
+  const { email: storedEmail } = useSelector((state) => state.resetPassword);
+
+  // Get email from location state or Redux store
   useEffect(() => {
     if (location.state?.email) {
       setEmail(location.state.email);
+    } else if (storedEmail) {
+      setEmail(storedEmail);
     } else {
       // Redirect to forgot-password if no email is provided
       navigate("/forgot-password");
     }
-  }, [location, navigate]);
+  }, [location, storedEmail, navigate]);
 
   const handleChange = (value, index) => {
     if (!isNaN(value)) {
@@ -54,7 +64,11 @@ function VerificationCode() {
         // Store the token in Redux
         if (response.data?.resetToken) {
           dispatch(setResetToken(response.data.resetToken));
-          toast.success(response.data?.message || response?.message || "OTP verified successfully");
+          toast.success(
+            response.data?.message ||
+              response?.message ||
+              "OTP verified successfully"
+          );
           navigate("/resetPassword");
         } else {
           throw new Error("No token received");
@@ -64,7 +78,9 @@ function VerificationCode() {
       }
     } catch (error) {
       console.error("OTP verification error:", error);
-      toast.error(error?.data?.message || error?.message || "Failed to verify OTP");
+      toast.error(
+        error?.data?.message || error?.message || "Failed to verify OTP"
+      );
       // Clear the code on error
       setCode(new Array(6).fill(""));
       // Focus on first input
@@ -90,6 +106,38 @@ function VerificationCode() {
       setCode(newCode);
       // Focus on the last input
       document.getElementById(`code-${newCode.length - 1}`)?.focus();
+    }
+  };
+
+  const handleResendOtp = async () => {
+    if (!email) {
+      toast.error("Email not found. Please go back to forgot password.");
+      navigate("/forgot-password");
+      return;
+    }
+
+    try {
+      const response = await resendResetOtp({ email }).unwrap();
+
+      if (response?.success) {
+        toast.success(
+          response.message ||
+            "New verification code has been sent to your email"
+        );
+        // Clear the current code
+        setCode(new Array(6).fill(""));
+        // Focus on first input
+        document.getElementById("code-0")?.focus();
+      } else {
+        toast.error(response?.message || "Failed to resend verification code");
+      }
+    } catch (error) {
+      console.error("Resend OTP error:", error);
+      const errorMsg =
+        error?.data?.message ||
+        error?.message ||
+        "Failed to resend verification code";
+      toast.error(errorMsg);
     }
   };
 
@@ -134,7 +182,7 @@ function VerificationCode() {
 
         <button
           onClick={handleVerifyCode}
-          disabled={isLoading}
+          disabled={isLoading || isResending}
           className="w-full bg-[#6033E4] text-white py-3 rounded-lg font-medium text-lg disabled:opacity-70 hover:bg-[#4d2bb5] transition-colors"
         >
           {isLoading ? "Verifying..." : "Verify OTP"}
@@ -144,14 +192,11 @@ function VerificationCode() {
           Didn't receive code?{" "}
           <button
             type="button"
-            className="text-[#6033E4] font-medium hover:underline focus:outline-none"
-            onClick={() => {
-              // TODO: Implement resend OTP logic
-              toast.info("New OTP sent to your email");
-            }}
-            disabled={isLoading}
+            className="text-[#6033E4] font-medium hover:underline focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
+            onClick={handleResendOtp}
+            disabled={isLoading || isResending}
           >
-            Resend
+            {isResending ? "Resending..." : "Resend"}
           </button>
         </p>
       </div>

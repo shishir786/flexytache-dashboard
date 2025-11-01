@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "../../i18n";
 
 const demoFeedback = [
   {
@@ -25,6 +26,7 @@ const demoFeedback = [
 ];
 
 const Feedback = () => {
+  const { t } = useTranslation();
   const [feedback, setFeedback] = useState(demoFeedback);
 
   // Example for API integration:
@@ -38,17 +40,17 @@ const Feedback = () => {
     <div className="bg-white shadow-lg rounded-2xl w-full-5 min-h-[82vh] overflow-hidden border border-gray-200 mx-5 mt-5">
       {/* Header */}
       <div className="bg-[#6033E4] px-6 py-4">
-        <h2 className="text-white text-3xl mt-4 font-bold">Feedback</h2>
+        <h2 className="text-white text-3xl mt-4 font-bold">{t('feedback.title')}</h2>
       </div>
 
       {/* Form */}
       <div className="bg-white rounded-lg p-6 w-full max-w-2xl mx-auto mt-6">
         <h2 className="text-2xl font-bold text-[#6033E4] mb-4">
-          User Feedback
+          {t('feedback.userFeedback')}
         </h2>
         <div className="divide-y divide-gray-200">
           {feedback.length === 0 ? (
-            <p className="text-gray-500 text-center py-8">No feedback yet.</p>
+            <p className="text-gray-500 text-center py-8">{t('feedback.noFeedbackYet')}</p>
           ) : (
             feedback.map((fb) => (
               <div key={fb.id} className="py-4 flex flex-col gap-1">

@@ -5,8 +5,10 @@ import { FaChevronDown } from "react-icons/fa";
 import RecentUsers from "./RecentUsers";
 import UserRatio from "./UserRatio";
 import { useGetAdminUsersCountsQuery } from "../../redux/Api/userApi";
+import { useTranslation } from "../../i18n";
 
 function DashboardPage() {
+  const { t } = useTranslation();
   const currentYear = dayjs().year();
   const startYear = 2000;
   const [selectedYear, setSelectedYear] = useState(currentYear);
@@ -45,7 +47,7 @@ function DashboardPage() {
             {counts?.totalUsers ?? 0}
           </p>
           <span className="text-[#0D2357] text-sm ipad:text-base lg:text-lg max-md:text-xs font-medium text-center max-md:px-2">
-            Total Users
+            {t("dashboard.totalUsers")}
           </span>
         </div>
         <div className="w-px h-16 max-md:h-12 bg-[#F4B057] mx-4 ipad:mx-8 max-md:mx-3" />
@@ -54,7 +56,7 @@ function DashboardPage() {
             {counts?.totalProviders ?? 0}
           </p>
           <span className="text-[#0D2357] text-sm ipad:text-base lg:text-lg max-md:text-xs font-medium text-center max-md:px-2">
-            Total Providers
+            {t("dashboard.totalProviders")}
           </span>
         </div>
       </div>
@@ -64,7 +66,7 @@ function DashboardPage() {
           <div className="flex flex-col ipad:flex-row ipad:justify-between lg:justify-between items-center gap-5 my-5 max-md:my-3 max-md:items-start">
             <div>
               <h1 className="text-lg ipad:text-xl max-md:text-base font-semibold">
-                User Ratio
+                {t("dashboard.userRatio")}
               </h1>
             </div>
             <div className="relative w-full ipad:w-32 max-md:w-full">
@@ -100,14 +102,14 @@ function DashboardPage() {
 
       <div className="mt-5">
         <h1 className="text-2xl max-md:text-xl font-bold mb-5 max-md:mb-4 max-md:px-1">
-          Recent Users
+          {t("dashboard.recentUsers")}
         </h1>
         <RecentUsers showModal={showModal} />
       </div>
       <Modal open={isModalOpen} centered onCancel={handleCancel} footer={null}>
         <div className="p-5">
           <h1 className="text-4xl text-center text-[#0D0D0D]">
-            Are you sure you want to block ?
+            {t("dashboard.blockConfirmTitle")}
           </h1>
 
           <div className="text-center py-5">
@@ -115,7 +117,7 @@ function DashboardPage() {
               onClick={handleOk}
               className="bg-[#14803c] text-white font-semibold w-full py-2 rounded transition duration-200"
             >
-              Yes,Block
+              {t("dashboard.yesBlock")}
             </button>
           </div>
           <div className="text-center pb-5">
