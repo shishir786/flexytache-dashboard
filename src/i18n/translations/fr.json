@@ -687,6 +687,97 @@
       "createFailed": "Échec de la création de l'administrateur."
     }
   },
+  "changePassword": {
+    "title": "Changer le Mot de Passe",
+    "form": {
+      "currentPassword": "Mot de Passe Actuel",
+      "newPassword": "Nouveau Mot de Passe",
+      "confirmPassword": "Confirmer le Mot de Passe",
+      "placeholder": "**********"
+    },
+    "buttons": {
+      "save": "Enregistrer"
+    }
+  },
+  "login": {
+    "title": "Se Connecter",
+    "form": {
+      "email": "E-mail",
+      "password": "Mot de Passe",
+      "emailPlaceholder": "Entrez votre e-mail",
+      "passwordPlaceholder": "**********"
+    },
+    "buttons": {
+      "signIn": "Se Connecter",
+      "signingIn": "Connexion..."
+    },
+    "options": {
+      "rememberPassword": "Se Souvenir du Mot de Passe",
+      "forgotPassword": "Mot de Passe Oublié ?"
+    },
+    "messages": {
+      "loginSuccess": "Connexion réussie",
+      "invalidCredentials": "E-mail ou mot de passe invalide",
+      "loginFailed": "Échec de la connexion"
+    }
+  },
+  "verificationCode": {
+    "title": "Code de Vérification",
+    "subtitle": "Entrez le code de vérification envoyé à {email}",
+    "buttons": {
+      "verifyOtp": "Vérifier le Code",
+      "verifying": "Vérification...",
+      "resend": "Renvoyer",
+      "resending": "Renvoi..."
+    },
+    "messages": {
+      "enterValidOtp": "Veuillez entrer un code à 6 chiffres valide",
+      "otpVerified": "Code vérifié avec succès",
+      "verificationFailed": "Échec de la vérification du code",
+      "noTokenReceived": "Aucun jeton reçu",
+      "emailNotFound": "E-mail introuvable. Veuillez retourner au mot de passe oublié.",
+      "newCodeSent": "Un nouveau code de vérification a été envoyé à votre e-mail",
+      "resendFailed": "Échec du renvoi du code de vérification",
+      "didntReceiveCode": "Vous n'avez pas reçu le code ?"
+    }
+  },
+  "resetPassword": {
+    "title": "Définir un nouveau mot de passe",
+    "form": {
+      "newPassword": "Nouveau Mot de Passe",
+      "confirmPassword": "Confirmer le Mot de Passe",
+      "placeholder": "**********"
+    },
+    "buttons": {
+      "savePassword": "Enregistrer le Mot de Passe",
+      "saving": "Enregistrement..."
+    },
+    "messages": {
+      "fillBothFields": "Veuillez remplir les deux champs",
+      "passwordsDoNotMatch": "Les mots de passe ne correspondent pas",
+      "resetSuccess": "Réinitialisation du mot de passe réussie",
+      "resetFailed": "Échec de la réinitialisation du mot de passe"
+    }
+  },
+  "forgotPassword": {
+    "title": "Mot de Passe Oublié",
+    "subtitle": "Entrez votre adresse e-mail pour recevoir un code de vérification",
+    "form": {
+      "email": "E-mail",
+      "placeholder": "Entrez votre adresse e-mail"
+    },
+    "buttons": {
+      "sendCode": "Envoyer le Code de Vérification",
+      "sending": "Envoi...",
+      "backToLogin": "Retour à la Connexion"
+    },
+    "messages": {
+      "enterValidEmail": "Veuillez entrer une adresse e-mail valide",
+      "codeSent": "Le code de vérification a été envoyé à votre e-mail",
+      "sendFailed": "Échec de l'envoi du code de vérification",
+      "requestFailed": "Échec du traitement de votre demande"
+    }
+  },
   "common": {
     "save": "Enregistrer",
     "cancel": "Annuler",

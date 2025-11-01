@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import BrandLogo from "../shared/BrandLogo";
+
 import LoginLogo from "../assets/header/logo.png";
 import { useForgotPasswordMutation } from "../redux/Api/adminApi";
 import { setResetEmail } from "../redux/slices/resetPasswordSlice";
 import { toast } from "react-toastify";
+import { useTranslation } from "../i18n/useTranslation";
 
 function ForgetPassword() {
+  const { t } = useTranslation();
   const [email, setEmail] = useState("");
   const [emailError, setEmailError] = useState("");
   const navigate = useNavigate();
@@ -27,12 +29,12 @@ function ForgetPassword() {
 
     // Validate email
     if (!email) {
-      setEmailError("Email is required");
+      setEmailError(t('forgotPassword.messages.enterValidEmail'));
       return;
     }
 
     if (!validateEmail(email)) {
-      setEmailError("Please enter a valid email address");
+      setEmailError(t('forgotPassword.messages.enterValidEmail'));
       return;
     }
 
@@ -44,16 +46,16 @@ function ForgetPassword() {
         dispatch(setResetEmail(email));
 
         toast.success(
-          response.message || "Verification code has been sent to your email"
+          response.message || t('forgotPassword.messages.codeSent')
         );
         // Navigate to verification page with email
         navigate("/verify-mail", { state: { email } });
       } else {
-        toast.error(response?.message || "Failed to send verification code");
+        toast.error(response?.message || t('forgotPassword.messages.sendFailed'));
       }
     } catch (error) {
       console.error("Forgot password error:", error);
-      const errorMsg = error?.data?.message || "Failed to process your request";
+      const errorMsg = error?.data?.message || t('forgotPassword.messages.requestFailed');
       toast.error(errorMsg);
     }
   };
@@ -70,19 +72,18 @@ function ForgetPassword() {
         <div className="max-w-sm md:max-w-xl items-center mx-auto mt-5">
           <form className="space-y-5" onSubmit={handleSubmit}>
             <h1 className="text-sm font-normal text-gray-600 text-start">
-              Enter your email address to ger a verification code for resetting
-              your password.
+              {t('forgotPassword.subtitle')}
             </h1>
             <div>
               <h2 className="text-3xl font-bold  text-[#001C54] text-start">
-                Forgot Password
+                {t('forgotPassword.title')}
               </h2>
               <input
                 type="email"
                 name="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@gmail.com"
+                placeholder={t('forgotPassword.form.placeholder')}
                 className={`w-full px-5 py-3 bg-white text-gray-600 border-2 rounded-md outline-none mt-3 placeholder:text-gray-600 ${
                   emailError ? "border-red-500" : "border-gray-200"
                 }`}
@@ -101,7 +102,7 @@ function ForgetPassword() {
                 disabled={isLoading}
                 className="whitespace-nowrap w-full bg-[#6033E4] text-white font-semibold py-3 rounded-lg shadow-lg cursor-pointer mt-5 disabled:opacity-70"
               >
-                {isLoading ? "Sending..." : "Continue"}
+                {isLoading ? t('forgotPassword.buttons.sending') : t('forgotPassword.buttons.sendCode')}
               </button>
             </div>
           </form>

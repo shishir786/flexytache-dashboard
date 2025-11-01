@@ -8,8 +8,10 @@ import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { setResetToken } from "../redux/slices/resetPasswordSlice";
 import LoginLogo from "../assets/header/logo.png";
+import { useTranslation } from "../i18n/useTranslation";
 
 function VerificationCode() {
+  const { t } = useTranslation();
   const [code, setCode] = useState(new Array(6).fill(""));
   const [email, setEmail] = useState("");
   const navigate = useNavigate();
@@ -50,7 +52,7 @@ function VerificationCode() {
   const handleVerifyCode = async () => {
     const otp = code.join("");
     if (otp.length !== 6) {
-      toast.error("Please enter a valid 6-digit OTP");
+      toast.error(t("verificationCode.messages.enterValidOtp"));
       return;
     }
 
@@ -67,19 +69,23 @@ function VerificationCode() {
           toast.success(
             response.data?.message ||
               response?.message ||
-              "OTP verified successfully"
+              t("verificationCode.messages.otpVerified")
           );
           navigate("/resetPassword");
         } else {
-          throw new Error("No token received");
+          throw new Error(t("verificationCode.messages.noTokenReceived"));
         }
       } else {
-        throw new Error(response?.message || "OTP verification failed");
+        throw new Error(
+          response?.message || t("verificationCode.messages.verificationFailed")
+        );
       }
     } catch (error) {
       console.error("OTP verification error:", error);
       toast.error(
-        error?.data?.message || error?.message || "Failed to verify OTP"
+        error?.data?.message ||
+          error?.message ||
+          t("verificationCode.messages.verificationFailed")
       );
       // Clear the code on error
       setCode(new Array(6).fill(""));
@@ -111,7 +117,7 @@ function VerificationCode() {
 
   const handleResendOtp = async () => {
     if (!email) {
-      toast.error("Email not found. Please go back to forgot password.");
+      toast.error(t("verificationCode.messages.emailNotFound"));
       navigate("/forgot-password");
       return;
     }
@@ -121,22 +127,23 @@ function VerificationCode() {
 
       if (response?.success) {
         toast.success(
-          response.message ||
-            "New verification code has been sent to your email"
+          response.message || t("verificationCode.messages.newCodeSent")
         );
         // Clear the current code
         setCode(new Array(6).fill(""));
         // Focus on first input
         document.getElementById("code-0")?.focus();
       } else {
-        toast.error(response?.message || "Failed to resend verification code");
+        toast.error(
+          response?.message || t("verificationCode.messages.resendFailed")
+        );
       }
     } catch (error) {
       console.error("Resend OTP error:", error);
       const errorMsg =
         error?.data?.message ||
         error?.message ||
-        "Failed to resend verification code";
+        t("verificationCode.messages.resendFailed");
       toast.error(errorMsg);
     }
   };
@@ -156,8 +163,7 @@ function VerificationCode() {
         </div>
 
         <p className="text-gray-600 mt-6 mb-8">
-          Enter the verification code sent to{" "}
-          <span className="font-semibold">{email}</span>
+          {t("verificationCode.subtitle", { email })}
         </p>
 
         <div className="flex justify-center gap-2 my-6" onPaste={handlePaste}>
@@ -185,18 +191,22 @@ function VerificationCode() {
           disabled={isLoading || isResending}
           className="w-full bg-[#6033E4] text-white py-3 rounded-lg font-medium text-lg disabled:opacity-70 hover:bg-[#4d2bb5] transition-colors"
         >
-          {isLoading ? "Verifying..." : "Verify OTP"}
+          {isLoading
+            ? t("verificationCode.buttons.verifying")
+            : t("verificationCode.buttons.verifyOtp")}
         </button>
 
         <p className="mt-6 text-gray-600">
-          Didn't receive code?{" "}
+          {t("verificationCode.messages.didntReceiveCode")}{" "}
           <button
             type="button"
             className="text-[#6033E4] font-medium hover:underline focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
             onClick={handleResendOtp}
             disabled={isLoading || isResending}
           >
-            {isResending ? "Resending..." : "Resend"}
+            {isResending
+              ? t("verificationCode.buttons.resending")
+              : t("verificationCode.buttons.resend")}
           </button>
         </p>
       </div>

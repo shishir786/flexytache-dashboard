@@ -3,8 +3,10 @@ import { useState } from "react";
 import { IoEyeOffOutline, IoEyeOutline } from "react-icons/io5";
 import { useChangeAdminPasswordMutation } from "../redux/Api/userApi";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "../i18n/useTranslation";
 
 const ChangePass = () => {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     currentPassword: "",
@@ -31,7 +33,11 @@ const ChangePass = () => {
         oldPassword: formData.currentPassword,
         newPassword: formData.newPassword,
       }).unwrap();
-      setFormData({ currentPassword: "", newPassword: "", confirmPassword: "" });
+      setFormData({
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: "",
+      });
       navigate("/");
     } catch (err) {
       // optional: show error UI
@@ -40,14 +46,16 @@ const ChangePass = () => {
   return (
     <div>
       <div className="rounded-t-lg mt-5 rounded-b-none bg-[#6033E4] text-white py-3 flex flex-row justify-between items-center mx-5 max-md:mx-3 px-5 max-md:px-3">
-        <h2 className="text-white text-3xl mt-4 font-bold">Change Password</h2>
+        <h2 className="text-white text-3xl mt-4 font-bold">
+          {t("changePassword.title")}
+        </h2>
       </div>
       <div className="mx-5 max-md:mx-3 px-5 max-md:px-3 bg-white rounded-b-lg">
         <div className="bg-white relative px-5 max-md:px-3 py-10 max-md:py-6 w-full max-w-2xl mx-auto">
           <form className="space-y-5 max-md:space-y-4" onSubmit={handleSubmit}>
             <div className="w-full">
               <label className="text-xl text-gray-800 mb-2 flex justify-start text-start">
-                Current Password
+                {t("changePassword.form.currentPassword")}
               </label>
               <div className="w-full relative">
                 <input
@@ -55,7 +63,7 @@ const ChangePass = () => {
                   name="currentPassword"
                   value={formData.currentPassword}
                   onChange={handleChange}
-                  placeholder="**********"
+                  placeholder={t("changePassword.form.placeholder")}
                   className="w-full px-5 py-3 bg-white text-gray-600 border-2 border-[#001C54] rounded-md outline-none mt-5 placeholder:text-gray-600"
                   required
                 />
@@ -74,7 +82,7 @@ const ChangePass = () => {
             </div>
             <div className="w-full">
               <label className="text-xl text-gray-800 mb-2 flex justify-start text-start">
-                New Password
+                {t("changePassword.form.newPassword")}
               </label>
               <div className="w-full relative">
                 <input
@@ -82,7 +90,7 @@ const ChangePass = () => {
                   name="newPassword"
                   value={formData.newPassword}
                   onChange={handleChange}
-                  placeholder="**********"
+                  placeholder={t("changePassword.form.placeholder")}
                   className="w-full px-5 py-3 bg-white text-gray-600 border-2 border-[#001C54] rounded-md outline-none mt-5 placeholder:text-gray-600"
                   required
                 />
@@ -101,7 +109,7 @@ const ChangePass = () => {
             </div>
             <div className="w-full">
               <label className="text-xl text-gray-800 mb-2 flex justify-start text-start">
-                Confirm Password
+                {t("changePassword.form.confirmPassword")}
               </label>
               <div className="w-full relative">
                 <input
@@ -109,7 +117,7 @@ const ChangePass = () => {
                   name="confirmPassword"
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  placeholder="**********"
+                  placeholder={t("changePassword.form.placeholder")}
                   className="w-full px-5 py-3 bg-white text-gray-600 border-2 border-[#001C54] rounded-md outline-none mt-5 placeholder:text-gray-600"
                   required
                 />
@@ -132,7 +140,7 @@ const ChangePass = () => {
                 disabled={isLoading}
                 className="w-full bg-[#6033E4] disabled:opacity-60 font-semibold py-3 px-6 rounded-lg shadow-lg cursor-pointer mt-5"
               >
-                Save
+                {t("changePassword.buttons.save")}
               </button>
             </div>
           </form>

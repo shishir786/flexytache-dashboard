@@ -699,6 +699,85 @@
       "save": "Save"
     }
   },
+  "login": {
+    "title": "Sign In",
+    "form": {
+      "email": "Email",
+      "password": "Password",
+      "emailPlaceholder": "Enter your email",
+      "passwordPlaceholder": "**********"
+    },
+    "buttons": {
+      "signIn": "Sign In",
+      "signingIn": "Signing in..."
+    },
+    "options": {
+      "rememberPassword": "Remember Password",
+      "forgotPassword": "Forgot Password?"
+    },
+    "messages": {
+      "loginSuccess": "Logged in successfully",
+      "invalidCredentials": "Invalid email or password",
+      "loginFailed": "Login failed"
+    }
+  },
+  "verificationCode": {
+    "title": "Verification Code",
+    "subtitle": "Enter the verification code sent to {email}",
+    "buttons": {
+      "verifyOtp": "Verify OTP",
+      "verifying": "Verifying...",
+      "resend": "Resend",
+      "resending": "Resending..."
+    },
+    "messages": {
+      "enterValidOtp": "Please enter a valid 6-digit OTP",
+      "otpVerified": "OTP verified successfully",
+      "verificationFailed": "Failed to verify OTP",
+      "noTokenReceived": "No token received",
+      "emailNotFound": "Email not found. Please go back to forgot password.",
+      "newCodeSent": "New verification code has been sent to your email",
+      "resendFailed": "Failed to resend verification code",
+      "didntReceiveCode": "Didn't receive code?"
+    }
+  },
+  "resetPassword": {
+    "title": "Set new password",
+    "form": {
+      "newPassword": "New Password",
+      "confirmPassword": "Confirm Password",
+      "placeholder": "**********"
+    },
+    "buttons": {
+      "savePassword": "Save Password",
+      "saving": "Saving..."
+    },
+    "messages": {
+      "fillBothFields": "Please fill out both fields",
+      "passwordsDoNotMatch": "Passwords do not match",
+      "resetSuccess": "Password reset successful",
+      "resetFailed": "Failed to reset password"
+    }
+  },
+  "forgotPassword": {
+    "title": "Forgot Password",
+    "subtitle": "Enter your email address to receive a verification code",
+    "form": {
+      "email": "Email",
+      "placeholder": "Enter your email address"
+    },
+    "buttons": {
+      "sendCode": "Send Verification Code",
+      "sending": "Sending...",
+      "backToLogin": "Back to Login"
+    },
+    "messages": {
+      "enterValidEmail": "Please enter a valid email address",
+      "codeSent": "Verification code has been sent to your email",
+      "sendFailed": "Failed to send verification code",
+      "requestFailed": "Failed to process your request"
+    }
+  },
   "common": {
     "save": "Save",
     "cancel": "Cancel",

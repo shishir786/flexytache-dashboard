@@ -5,8 +5,10 @@ import { IoEyeOffOutline, IoEyeOutline } from "react-icons/io5";
 import { Link, useNavigate } from "react-router-dom";
 import LoginLogo from "../assets/header/logo.png";
 import { useLoginMutation } from "../redux/Api/authApi";
+import { useTranslation } from "../i18n/useTranslation";
 
 function Login() {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -94,17 +96,20 @@ function Login() {
         localStorage.removeItem("remember_password");
       }
 
-      message.success("Logged in successfully");
+      message.success(t("login.messages.loginSuccess"));
       navigate("/");
     } catch (err) {
       const status = err?.status ?? err?.originalStatus;
       const data = err?.data;
       const msg =
         status === 401
-          ? "Invalid email or password"
+          ? t("login.messages.invalidCredentials")
           : typeof data === "string" && data.trim()
           ? data
-          : data?.message || data?.error || err?.error || "Login failed";
+          : data?.message ||
+            data?.error ||
+            err?.error ||
+            t("login.messages.loginFailed");
       message.error(msg);
     }
   };
@@ -113,10 +118,15 @@ function Login() {
   const errorMsg = (() => {
     if (!error) return "";
     const status = error?.status ?? error?.originalStatus;
-    if (status === 401) return "Invalid email or password";
+    if (status === 401) return t("login.messages.invalidCredentials");
     const data = error?.data;
     if (typeof data === "string" && data.trim()) return data;
-    return data?.message || data?.error || error?.error || "Login failed";
+    return (
+      data?.message ||
+      data?.error ||
+      error?.error ||
+      t("login.messages.loginFailed")
+    );
   })();
 
   return (
@@ -133,21 +143,21 @@ function Login() {
           <form onSubmit={handleSubmit} className="space-y-4 md:space-y-5">
             <div className="w-full">
               <label className="text-base md:text-lg ipad-landscape:text-xl text-gray-800 mb-2 flex justify-start text-start">
-                Email
+                {t("login.form.email")}
               </label>
               <input
                 type="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                placeholder="Enter your email"
+                placeholder={t("login.form.emailPlaceholder")}
                 className="w-full px-4 md:px-5 py-3 md:py-4 bg-white text-gray-600 border-2 rounded-lg outline-none mt-3 md:mt-5 placeholder:text-gray-600 text-sm md:text-base"
                 required
               />
             </div>
             <div className="w-full">
               <label className="text-base md:text-lg ipad-landscape:text-xl text-gray-800 mb-2 flex justify-start text-start">
-                Password
+                {t("login.form.password")}
               </label>
               <div className="w-full relative">
                 <input
@@ -155,7 +165,7 @@ function Login() {
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  placeholder="**********"
+                  placeholder={t("login.form.passwordPlaceholder")}
                   className="w-full px-4 md:px-5 py-3 md:py-4 bg-white text-gray-600 border-2 rounded-lg outline-none mt-3 md:mt-5 placeholder:text-gray-600 text-sm md:text-base"
                   required
                 />
@@ -231,14 +241,14 @@ function Login() {
                 )}
 
                 <span className="text-base md:text-lg ipad-landscape:text-xl text-gray-600">
-                  Remember Password
+                  {t("login.options.rememberPassword")}
                 </span>
               </label>
               <Link
                 to="/forget-password"
                 className="text-[#001C54] text-base md:text-lg ipad-landscape:text-xl hover:text-[#FF914C]/80 transition-colors p-2 rounded-md"
               >
-                Forgot Password?
+                {t("login.options.forgotPassword")}
               </Link>
             </div>
 
@@ -248,7 +258,9 @@ function Login() {
                 className="w-full bg-[#6033E4] font-semibold py-3 md:py-4 px-6 rounded-lg shadow-lg cursor-pointer transition-colors hover:bg-[#002a6b] active:bg-[#001a44] text-sm md:text-base ipad-landscape:text-lg"
                 disabled={isLoading}
               >
-                {isLoading ? "Signing in..." : "Sign In"}
+                {isLoading
+                  ? t("login.buttons.signingIn")
+                  : t("login.buttons.signIn")}
               </button>
             </div>
           </form>

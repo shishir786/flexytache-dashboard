@@ -7,8 +7,10 @@ import { useResetPasswordMutation } from "../redux/Api/adminApi";
 import { toast } from "react-toastify";
 import { useSelector, useDispatch } from "react-redux";
 import { clearResetToken } from "../redux/slices/resetPasswordSlice";
+import { useTranslation } from "../i18n/useTranslation";
 
 const ResetPassword = () => {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     newPassword: "",
@@ -29,24 +31,36 @@ const ResetPassword = () => {
     e.preventDefault();
     const { newPassword, confirmPassword } = formData;
     if (!newPassword || !confirmPassword) {
-      toast.error("Please fill out both fields");
+      toast.error(t("resetPassword.messages.fillBothFields"));
       return;
     }
     if (newPassword !== confirmPassword) {
-      toast.error("Passwords do not match");
+      toast.error(t("resetPassword.messages.passwordsDoNotMatch"));
       return;
     }
     try {
-      const res = await resetPassword({ resetToken, newPassword, confirmPassword }).unwrap();
+      const res = await resetPassword({
+        resetToken,
+        newPassword,
+        confirmPassword,
+      }).unwrap();
       if (res?.success) {
-        toast.success(res?.message || res?.data?.message || "Password reset successful");
+        toast.success(
+          res?.message ||
+            res?.data?.message ||
+            t("resetPassword.messages.resetSuccess")
+        );
         dispatch(clearResetToken());
         navigate("/login");
       } else {
-        toast.error(res?.message || "Failed to reset password");
+        toast.error(res?.message || t("resetPassword.messages.resetFailed"));
       }
     } catch (error) {
-      toast.error(error?.data?.message || error?.message || "Failed to reset password");
+      toast.error(
+        error?.data?.message ||
+          error?.message ||
+          t("resetPassword.messages.resetFailed")
+      );
     }
   };
   return (
@@ -61,12 +75,12 @@ const ResetPassword = () => {
         <div className="max-w-sm md:max-w-xl items-center mx-auto mt-5">
           <form className="space-y-5" onSubmit={handleSubmit}>
             <h1 className="text-3xl text-start font-medium text-[#001C54]">
-              Set new password
+              {t("resetPassword.title")}
             </h1>
 
             <div className="w-full">
               <label className="text-xl text-gray-800 mb-2 flex justify-start text-start">
-                New Password
+                {t("resetPassword.form.newPassword")}
               </label>
               <div className="w-full relative">
                 <input
@@ -74,7 +88,7 @@ const ResetPassword = () => {
                   name="newPassword"
                   value={formData.newPassword}
                   onChange={handleChange}
-                  placeholder="**********"
+                  placeholder={t("resetPassword.form.placeholder")}
                   className="w-full px-5 py-3 bg-white text-gray-600 border-2 border-[#001C54] rounded-md outline-none mt-5 placeholder:text-gray-600"
                   required
                   disabled={isLoading}
@@ -94,7 +108,7 @@ const ResetPassword = () => {
             </div>
             <div className="w-full">
               <label className="text-xl text-gray-800 mb-2 flex justify-start text-start">
-                Confirm Password
+                {t("resetPassword.form.confirmPassword")}
               </label>
               <div className="w-full relative">
                 <input
@@ -102,7 +116,7 @@ const ResetPassword = () => {
                   name="confirmPassword"
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  placeholder="**********"
+                  placeholder={t("resetPassword.form.placeholder")}
                   className="w-full px-5 py-3 bg-white text-gray-600 border-2 border-[#001C54] rounded-md outline-none mt-5 placeholder:text-gray-600"
                   required
                   disabled={isLoading}
@@ -126,7 +140,9 @@ const ResetPassword = () => {
                 disabled={isLoading}
                 className="w-full bg-[#6033E4] font-semibold py-3 px-6 rounded-lg shadow-lg cursor-pointer mt-5 disabled:opacity-70"
               >
-                {isLoading ? "Saving..." : "Save Password"}
+                {isLoading
+                  ? t("resetPassword.buttons.saving")
+                  : t("resetPassword.buttons.savePassword")}
               </button>
             </div>
           </form>
