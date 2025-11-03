@@ -1,3 +1,4 @@
+// src/redux/Api/payoutApi.js
 import { baseApi } from "./baseApi";
 
 export const payoutApi = baseApi.injectEndpoints({
@@ -28,7 +29,7 @@ export const payoutApi = baseApi.injectEndpoints({
           totalRequests: items.length,
           hasNext: false,
           hasPrev: false,
-          limit: arg?.limit ?? 20,
+          limit: arg?.limit ?? 10,
         };
         return { items, pagination };
       },
@@ -45,9 +46,11 @@ export const payoutApi = baseApi.injectEndpoints({
     }),
 
     approvePayout: builder.mutation({
-      query: ({ payoutId }) => ({
+      // args: { payoutId, createCheckout = false }
+      query: ({ payoutId, createCheckout = false } = {}) => ({
         url: `/payouts/admin/${payoutId}/approve`,
         method: "PATCH",
+        body: createCheckout ? { createCheckout: true } : undefined,
       }),
       invalidatesTags: ["Payouts"],
     }),
@@ -56,7 +59,7 @@ export const payoutApi = baseApi.injectEndpoints({
       query: ({ payoutId, reason } = {}) => ({
         url: `/payouts/admin/${payoutId}/reject`,
         method: "PATCH",
-        // backend expects { rejectionReason: "..." }
+        // backend expects { rejectionReason: "..." } but it's optional now
         body: reason ? { rejectionReason: reason } : undefined,
       }),
       invalidatesTags: ["Payouts"],
@@ -71,7 +74,7 @@ export const payoutApi = baseApi.injectEndpoints({
 
     // Update point -> euro rate
     updateAdminPointRate: builder.mutation({
-      // body should contain the rate object accepted by backend, e.g. { pointToEuroRate: 1 }
+      // body should contain the rate object accepted by backend, e.g. { rate: 1 }
       query: (body) => ({
         url: `/payouts/admin/point-rate`,
         method: "PATCH",

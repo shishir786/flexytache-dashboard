@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
-import { useGetAdminNotificationsQuery } from "../../redux/Api/notificationApi";
+import {
+  useGetAdminNotificationsQuery,
+  useReadAllAdminNotificationsMutation,
+} from "../../redux/Api/notificationApi";
 import { useTranslation } from "../../i18n";
 
 const Notification = () => {
@@ -9,6 +12,12 @@ const Notification = () => {
     page: 1,
     limit: 20,
   });
+
+  const [readAllAdminNotifications, { isLoading: isMarkingAll }] =
+    useReadAllAdminNotificationsMutation();
+
+  const unreadCount =
+    data?.pagination?.unreadCount || data?.data?.pagination?.unreadCount || 0;
 
   const items = useMemo(() => {
     const arr = Array.isArray(data?.items)
@@ -49,6 +58,31 @@ const Notification = () => {
 
   return (
     <div className="py-4 max-h-[86vh] overflow-y-auto mx-5">
+      {/* Header with Mark all read */}
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="text-lg font-semibold">{t("header.notifications")}</h2>
+        <div className="flex items-center gap-3">
+          {unreadCount > 0 && (
+            <span className="text-sm text-white bg-red-600 px-2 py-1 rounded">
+              {unreadCount} {unreadCount === 1 ? "unread" : "unread"}
+            </span>
+          )}
+          <button
+            className="px-3 py-1 rounded bg-[#6033E4] text-white disabled:opacity-50"
+            disabled={unreadCount === 0 || isMarkingAll}
+            onClick={async () => {
+              try {
+                await readAllAdminNotifications().unwrap();
+              } catch (err) {
+                // keep simple error handling; UI will refresh via invalidation
+                console.error("Failed to mark all read", err);
+              }
+            }}
+          >
+            {isMarkingAll ? "Marking..." : "Mark all read"}
+          </button>
+        </div>
+      </div>
       {isLoading && (
         <div className="space-y-2">
           {[...Array(6)].map((_, i) => (
@@ -98,7 +132,9 @@ const Notification = () => {
             </div>
           ))
         ) : (
-          <div className="text-gray-500 text-center">{t('notification.noNotifications')}</div>
+          <div className="text-gray-500 text-center">
+            {t("notification.noNotifications")}
+          </div>
         ))}
     </div>
   );

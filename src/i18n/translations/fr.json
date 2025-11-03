@@ -303,7 +303,8 @@
       "approved": "Approuvé",
       "rejected": "Refusé",
       "approving": "Approbation...",
-      "rejecting": "Refus..."
+      "rejecting": "Refus...",
+      "cancelled": "Annulé"
     },
     "pagination": {
       "page": "Page",

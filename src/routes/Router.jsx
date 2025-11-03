@@ -9,7 +9,6 @@ import DashboardPage from "../components/Dashboard/Dashboard";
 import Feedback from "../components/Dashboard/Feedback";
 import DashboardLayout from "../layout/DashboardLayout";
 
-
 import Notification from "../page/Notification/Notification";
 import AboutUs from "../page/Settings/AboutUs";
 import ProfilePage from "../page/Settings/Profile";
@@ -24,6 +23,7 @@ import Blog from "../page/Blog.jsx/Blog";
 import Report from "../page/Report/Report";
 import Admins from "../page/UserManagement/Admins";
 import Payouts from "../page/Payouts/Payouts";
+import PayoutsComplete from "../page/Payouts/PayoutsComplete";
 
 function PrivateRoute({ children }) {
   const getCookie = (name) => {
@@ -48,6 +48,10 @@ function PrivateRoute({ children }) {
 }
 
 export const router = createBrowserRouter([
+  {
+    path: "/payouts/complete",
+    element: <PayoutsComplete />,
+  },
   {
     path: "/",
     element: (
@@ -92,7 +96,7 @@ export const router = createBrowserRouter([
         path: "/dashboard/blogs",
         element: <Blog />,
       },
-      
+
       {
         path: "/dashboard/createAdmin",
         element: <AdminSignIn />,
@@ -101,9 +105,9 @@ export const router = createBrowserRouter([
         path: "/dashboard/report",
         element: <Report />,
       },
-        {
+      {
         path: "/dashboard/payouts",
-        element: <Payouts/>,
+        element: <Payouts />,
       },
       {
         path: "/dashboard/feedback",

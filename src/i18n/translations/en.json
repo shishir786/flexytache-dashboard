@@ -211,7 +211,8 @@
         "decline": "Decline",
         "approved": "Approved",
         "declined": "Declined",
-        "pending": "Pending"
+        "pending": "Pending",
+        "cancelled": "Cancelled"
       },
       "pagination": {
         "page": "Page",
@@ -303,7 +304,8 @@
       "approved": "Approved",
       "rejected": "Rejected",
       "approving": "Approving...",
-      "rejecting": "Rejecting..."
+      "rejecting": "Rejecting...",
+      "cancelled": "Cancelled"
     },
     "pagination": {
       "page": "Page",

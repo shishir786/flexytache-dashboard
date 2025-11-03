@@ -29,12 +29,19 @@ export const notificationApi = baseApi.injectEndpoints({
       },
       providesTags: ["AdminNotifications"],
     }),
-  
+    // mark all admin notifications as read
+    readAllAdminNotifications: builder.mutation({
+      query: () => ({
+        url: "/notifications/admin/read-all",
+        method: "PATCH",
+      }),
+      invalidatesTags: ["AdminNotifications"],
+    }),
   }),
   overrideExisting: true,
 });
 
 export const {
   useGetAdminNotificationsQuery,
+  useReadAllAdminNotificationsMutation,
 } = notificationApi;
-

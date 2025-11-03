@@ -12,7 +12,10 @@ import { useTranslation } from "../../i18n";
 const Header = ({ sidebarOpen, setSidebarOpen }) => {
   const navigate = useNavigate();
   const { t } = useTranslation();
-  const { data, isLoading } = useGetAdminNotificationsQuery({ page: 1, limit: 20 });
+  const { data, isLoading } = useGetAdminNotificationsQuery({
+    page: 1,
+    limit: 20,
+  });
   const items = useMemo(() => {
     const arr = Array.isArray(data?.items)
       ? data.items
@@ -23,7 +26,9 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
       : [];
     return arr.map((n) => {
       const user = n?.relatedData?.userId || {};
-      const createdAt = n?.createdAt ? new Date(n.createdAt).toLocaleString() : "";
+      const createdAt = n?.createdAt
+        ? new Date(n.createdAt).toLocaleString()
+        : "";
       const avatar = `https://avatar.iran.liara.run/username?username=${encodeURIComponent(
         user.fullname || user.email || "User"
       )}`;
@@ -38,6 +43,8 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
     });
   }, [data]);
   const latestNotifications = items.slice(0, 3);
+  const unreadCount =
+    data?.pagination?.unreadCount || data?.data?.pagination?.unreadCount || 0;
   const [fullname, setFullName] = useState("Admin");
   const { data: me } = useGetAdminMeQuery();
   const [cachedProfileImage, setCachedProfileImage] = useState("");
@@ -45,7 +52,9 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
   const getImgSrc = (p) => {
     if (!p || typeof p !== "string") return "";
     if (/^https?:\/\//i.test(p)) return p;
-    const apiBase = (import.meta?.env?.VITE_API_URL) || "https://dalilarehan-backend.onrender.com/api/v1";
+    const apiBase =
+      import.meta?.env?.VITE_API_URL ||
+      "https://dalilarehan-backend.onrender.com/api/v1";
     const base = apiBase.replace(/\/$/, "");
     return `${base}${p.startsWith("/") ? p : "/" + p}`;
   };
@@ -54,7 +63,6 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
     const readName = () => {
       if (typeof localStorage === "undefined") return "Admin";
       return (
-        
         localStorage.getItem("fullname") ||
         localStorage.getItem("remember_email") ||
         "Admin"
@@ -65,7 +73,10 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
 
     // prime cached profile image from localStorage at mount
     try {
-      const cached = typeof localStorage !== "undefined" ? localStorage.getItem("profileImage") : "";
+      const cached =
+        typeof localStorage !== "undefined"
+          ? localStorage.getItem("profileImage")
+          : "";
       if (cached) setCachedProfileImage(cached);
     } catch (_) {}
 
@@ -100,7 +111,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
   const notifContent = (
     <div className="p-6 pt-4 pb-6 rounded-lg bg-white w-[500px] mt-8">
       <h2 className="text-center text-[#6033E4] text-2xl font-bold mb-2">
-        {t('header.notifications')}
+        {t("header.notifications")}
       </h2>
       <div className="border-b border-[#013666] mb-4"></div>
       <div className="flex flex-col gap-3 mb-6 max-h-[250px] overflow-y-auto">
@@ -131,7 +142,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
         className="w-full bg-[#6033E4] text-white font-semibold py-2 rounded-lg text-lg"
         onClick={handleLoadMore}
       >
-        {t('header.loadMore')}
+        {t("header.loadMore")}
       </button>
     </div>
   );
@@ -159,10 +170,10 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
 
             <div className="md:flex flex-col min-w-0">
               <h1 className="text-primary text-xl md:text-xl font-bold leading-tight mt-6">
-                {t('header.welcome', { name: fullname })}
+                {t("header.welcome", { name: fullname })}
               </h1>
               <p className="text-primary text-xs md:text-sm font-semibold -mt-1">
-                {t('header.haveNiceDay')}
+                {t("header.haveNiceDay")}
               </p>
             </div>
           </div>
@@ -184,7 +195,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
                 right: 120,
                 zIndex: 2000,
                 minWidth: 340,
-                marginTop:20
+                marginTop: 20,
               }}
             >
               <div className="relative flex w-[52px] h-[52px] max-md:w-10 max-md:h-10 items-center justify-center rounded-full border border-primary bg-secondary p-2 max-md:p-1 hover:bg-gray-100 cursor-pointer">
@@ -192,18 +203,20 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
                   className="w-9 h-9 max-md:w-6 max-md:h-6 text-primary"
                   strokeWidth={2}
                 />
-                <div className="absolute top-2 right-2 max-md:top-1 max-md:right-1 w-4 h-4 max-md:w-3 max-md:h-3 bg-theme-red rounded-full flex items-center justify-center">
-                  <span className="text-secondary font-montserrat text-xs font-normal">
-                    .
-                  </span>
-                </div>
+                {unreadCount > 0 && (
+                  <div className="absolute top-2 right-2 max-md:top-1 max-md:right-1 w-4 h-4 max-md:w-3 max-md:h-3 bg-theme-red rounded-full flex items-center justify-center">
+                    <span className="text-secondary font-montserrat text-xs font-normal">
+                      .
+                    </span>
+                  </div>
+                )}
               </div>
             </Popover>
 
             {/* Profile */}
             <Link to="/dashboard/profile/edit-profile">
               <div className="flex w-[52px] h-[52px] max-md:w-10 max-md:h-10 items-center justify-center rounded-full border border-primary bg-secondary p-0 overflow-hidden">
-                { (me?.profileImage || cachedProfileImage) ? (
+                {me?.profileImage || cachedProfileImage ? (
                   <img
                     src={getImgSrc(me?.profileImage || cachedProfileImage)}
                     alt="Profile"
@@ -217,7 +230,6 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
                 )}
               </div>
             </Link>
-           
           </div>
         </div>
       </div>
