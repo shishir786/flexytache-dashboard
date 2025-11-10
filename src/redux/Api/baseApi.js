@@ -191,6 +191,6 @@ const baseQueryWithAutoLogout = async (args, api, extraOptions) => {
 export const baseApi = createApi({
   reducerPath: "baseApi",
   baseQuery: baseQueryWithAutoLogout,
-  tagTypes: ["User", "Report", "AdminMe", "Blogs"],
+  tagTypes: ["User", "Report", "AdminMe", "Blogs", "TrustedCompanies"],
   endpoints: () => ({}),
 });

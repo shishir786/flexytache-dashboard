@@ -60,6 +60,7 @@
       "payouts": "Paiements",
       "subscriptions": "Abonnements",
       "categories": "Catégories",
+      "trustedCompany": "Entreprise de Confiance",
       "blogs": "Blogs",
       "createAdmin": "Créer Admin",
       "report": "Rapport",
@@ -777,6 +778,13 @@
       "codeSent": "Le code de vérification a été envoyé à votre e-mail",
       "sendFailed": "Échec de l'envoi du code de vérification",
       "requestFailed": "Échec du traitement de votre demande"
+    }
+  },
+  "trustedCompanies": {
+    "title": "Entreprises de confiance",
+    "table": {
+      "sId": "S.ID",
+      "companyName": "Company Name"
     }
   },
   "common": {

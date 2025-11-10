@@ -24,6 +24,7 @@ import Report from "../page/Report/Report";
 import Admins from "../page/UserManagement/Admins";
 import Payouts from "../page/Payouts/Payouts";
 import PayoutsComplete from "../page/Payouts/PayoutsComplete";
+import TrustedCompany from "../page/TrustedCompany/TrustedCompany";
 
 function PrivateRoute({ children }) {
   const getCookie = (name) => {
@@ -91,6 +92,10 @@ export const router = createBrowserRouter([
       {
         path: "/dashboard/categories",
         element: <Cetagory />,
+      },
+      {
+        path: "/dashboard/TrustedCompany",
+        element: <TrustedCompany />,
       },
       {
         path: "/dashboard/blogs",

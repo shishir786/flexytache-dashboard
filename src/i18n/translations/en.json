@@ -60,6 +60,7 @@
       "payouts": "Payouts",
       "subscriptions": "Subscriptions",
       "categories": "Categories",
+      "trustedCompany": "Trusted Company",
       "blogs": "Blogs",
       "createAdmin": "Create Admin",
       "report": "Report",
@@ -139,6 +140,7 @@
     "table": {
       "sId": "S.ID",
       "categoryName": "Category Name",
+      "sortOrder": "Sort Order",
       "categoryImage": "Category Image/Icon",
       "action": "Action"
     },
@@ -173,6 +175,36 @@
       "placeholders": {
         "categoryName": "Category name",
         "sortOrder": "Sort order"
+      }
+    }
+  },
+  "trustedCompanies": {
+    "title": "Trusted Companies",
+    "add": "+ Add Trusted Company",
+    "table": {
+      "sId": "S.ID",
+      "company": "Company",
+      "domain": "Domain",
+      "logo": "Logo",
+      "action": "Action"
+    },
+    "pagination": {
+      "showing": "SHOWING",
+      "of": "OF"
+    },
+    "deleteModal": {
+      "title": "Delete trusted company?",
+      "cancel": "Cancel",
+      "confirm": "Confirm"
+    },
+    "addModal": {
+      "companyName": "Company name",
+      "logo": "Logo",
+      "uploadLogo": "Upload logo",
+      "cancel": "Cancel",
+      "save": "Save",
+      "placeholders": {
+        "companyName": "Company name"
       }
     }
   },
@@ -780,6 +812,7 @@
       "requestFailed": "Failed to process your request"
     }
   },
+
   "common": {
     "save": "Save",
     "cancel": "Cancel",

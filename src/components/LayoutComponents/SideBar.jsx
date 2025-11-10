@@ -3,7 +3,11 @@ import { useLogoutMutation } from "../../redux/Api/authApi";
 import { BiCommand, BiMoneyWithdraw } from "react-icons/bi";
 import { FaChevronRight, FaCog, FaUsers } from "react-icons/fa";
 import { IoIosLogIn } from "react-icons/io";
-import { MdDashboard, MdOutlineBarChart } from "react-icons/md";
+import {
+  MdDashboard,
+  MdOutlineBarChart,
+  MdOutlineCorporateFare,
+} from "react-icons/md";
 import { TbHomeDollar } from "react-icons/tb";
 import { GiCrown } from "react-icons/gi";
 import { GrDuplicate } from "react-icons/gr";
@@ -59,6 +63,12 @@ const SideBar = () => {
       label: t("sidebar.navigation.categories"),
       icon: GrDuplicate,
       link: "/dashboard/categories",
+    },
+    {
+      key: "TrustedCompany",
+      label: t("sidebar.navigation.trustedCompany"),
+      icon: MdOutlineCorporateFare,
+      link: "/dashboard/TrustedCompany",
     },
     {
       key: "blogs",
