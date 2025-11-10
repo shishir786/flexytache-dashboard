@@ -1,4 +1,4 @@
-# ManCanCleanToo Dashboard
+# dalilarehan Dashboard
 
 A modern React dashboard for managing users, notifications, feedback, and more. Built with Vite, Tailwind CSS, Ant Design, and React Router.
 
