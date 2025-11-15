@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,53 +13,41 @@ select option {
   padding: 10px;
 }
 body {
-  font-family: "Montserrat", sans-serif;
+  font-family: "Poppins", "Montserrat", -apple-system, Roboto, "Helvetica Neue",
+    Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* stronger base weight and color to avoid "faded" appearance */
+  font-weight: 500;
+  color: #0d2357; /* matches UI accent used elsewhere */
+  background-color: #ffffff;
 }
 
-/* Hover effect for buttons */
-
-/* In your CSS file or inside a styled-components if you're using them */
-/* .no-border-radius-modal .ant-modal {
-  border-radius: 0 !important;
+/* Headings should be more prominent */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  color: inherit;
 }
 
-:where(.css-dev-only-do-not-override-49qm).ant-checkbox-checked
-  .ant-checkbox-inner {
-  background-color: #000000;
-  border-color: #000000;
-} */
-
-/* :where(.css-dev-only-do-not-override-49qm).ant-tabs
-  .ant-tabs-tab.ant-tabs-tab-active
-  .ant-tabs-tab-btn {
-  color: #ff3916;
+/* Ensure form controls and buttons inherit the stronger weight and color */
+input,
+textarea,
+select,
+button {
+  color: inherit;
+  font-weight: 500;
 }
 
-.custom-tabs .ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
-  color: red !important;
+/* Keep placeholders lighter than labels but readable */
+input::placeholder,
+textarea::placeholder {
+  color: rgba(13, 35, 87, 0.45);
 }
-
-.custom-tabs .ant-tabs-ink-bar {
-  background-color: red !important;
-}
-
-.custom-tabs .ant-tabs-tab:hover {
-  color: inherit !important;
-}
-
-.custom-tabs .ant-tabs-tab-btn:hover {
-  color: inherit !important;
-}
-
-.custom-tabs .ant-tabs-tab {
-  border-bottom: none !important;
-}
-
-.custom-tabs .ant-tabs-tab-active {
-  border-bottom: 2px solid red !important;
-} */
 
 /* iPad-specific utilities */
 .no-scrollbar {
@@ -73,35 +62,40 @@ body {
 /* Better touch interactions for iPad */
 @media (max-width: 1024px) {
   /* Ensure minimum touch target sizes for iPad */
-  button, a, input[type="checkbox"], .cursor-pointer {
+  button,
+  a,
+  input[type="checkbox"],
+  .cursor-pointer {
     min-height: 44px;
     min-width: 44px;
   }
-  
+
   /* Better table responsiveness for iPad */
   .ipad-table .ant-table-container {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  
+
   .ipad-users-table .ant-table-container {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  
+
   /* Smooth scrolling for better iPad experience */
   * {
     -webkit-overflow-scrolling: touch;
   }
-  
+
   /* Better modal positioning for iPad */
   .ant-modal {
     margin: 0 auto;
     max-width: 90vw !important;
   }
-  
+
   /* Prevent zoom on input focus for iPad */
-  input, textarea, select {
+  input,
+  textarea,
+  select {
     font-size: 16px !important;
   }
 }
@@ -128,17 +122,17 @@ body {
     height: 0.5rem;
     width: 0.5rem;
   }
-  
+
   *::-webkit-scrollbar-track {
     background: #f1f1f1;
     border-radius: 10px;
   }
-  
+
   *::-webkit-scrollbar-thumb {
     background: #c1c1c1;
     border-radius: 10px;
   }
-  
+
   *::-webkit-scrollbar-thumb:hover {
     background: #a8a8a8;
   }

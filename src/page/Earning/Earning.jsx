@@ -7,6 +7,10 @@ import PageHeading from "../../shared/PageHeading";
 import EarningChart from "./EarningChart";
 import EarningPayout from "./EarningPayout";
 import EarningTable from "./EarningTable";
+import React from "react";
+const AllGatewayTransactionsLazy = React.lazy(() =>
+  import("./AllGatewayTransactions")
+);
 import { useTranslation } from "../../i18n";
 
 export default function Earning() {
@@ -106,15 +110,22 @@ export default function Earning() {
             >
               {t("earning.buttons.payouts")}
             </button>
+            <button
+              className={`border border-blue-600/50 py-2 px-4 rounded-md ${
+                activeTab === "gateway"
+                  ? "text-white bg-[#6033E4]"
+                  : "text-black bg-white hover:bg-[#6033E4] hover:text-white"
+              }`}
+              onClick={() => setActiveTab("gateway")}
+            >
+              {t("earning.buttons.gateway") || "Gateways"}
+            </button>
           </div>
           <div className="flex items-center gap-5 border p-2 border-gray-500 rounded-md">
-            <div className="flex items-center gap-2">
-              <HiOutlineBarsArrowDown size={21} />
-              <h2 className="capitalize">{t("earning.filters.date")}</h2>
-            </div>
-            <IoIosArrowDown size={21} />
+            {/* Keep only year selector for the filter area as requested */}
             <select
-              className="border border-gray-300 rounded px-2 py-1 text-black"
+              aria-label="Year"
+              className="border border-gray-300 rounded px-3 py-1 text-black bg-white"
               value={year}
               onChange={(e) => setYear(Number(e.target.value))}
             >
@@ -133,7 +144,16 @@ export default function Earning() {
         </div>
 
         {/* Earnings Table or Payout Table */}
-        {activeTab === "transactions" ? <EarningTable /> : <EarningPayout />}
+        {activeTab === "transactions" ? (
+          <EarningTable />
+        ) : activeTab === "payouts" ? (
+          <EarningPayout />
+        ) : (
+          // lazy-load gateway component
+          <React.Suspense fallback={<div className="p-4">Loading...</div>}>
+            <AllGatewayTransactionsLazy />
+          </React.Suspense>
+        )}
       </div>
 
       {/* Manage Plans Modal */}

@@ -75,6 +75,27 @@ export const transactionsApi = baseApi.injectEndpoints({
       }),
       transformResponse: (response) => response?.data ?? response ?? {},
     }),
+    getAllGatewayTransactions: builder.query({
+      query: ({ page = 1, limit = 20 } = {}) => ({
+        url: `/payment/admin/all`,
+        method: "GET",
+        params: { page, limit },
+      }),
+      transformResponse: (response) => {
+        // expected shape: { data: { total, page, limit, data: [...] } }
+        const res = response?.data || {};
+        const items = Array.isArray(res?.data) ? res.data : [];
+        const pagination = {
+          currentPage: res.page || 1,
+          totalPages: Math.ceil(
+            (res.total || items.length) / (res.limit || limit)
+          ),
+          totalTransactions: res.total || items.length,
+          limit: res.limit || limit,
+        };
+        return { items, pagination };
+      },
+    }),
   }),
   overrideExisting: true,
 });
@@ -86,4 +107,5 @@ export const {
   useGetPointsAdminConfigQuery,
   useUpdatePointsAdminConfigMutation,
   useGetAdminTransactionInvoiceQuery,
+  useGetAllGatewayTransactionsQuery,
 } = transactionsApi;

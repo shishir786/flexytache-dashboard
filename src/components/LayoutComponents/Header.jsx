@@ -205,7 +205,7 @@ const Header = ({ sidebarOpen, setSidebarOpen }) => {
                 />
                 {unreadCount > 0 && (
                   <div className="absolute top-2 right-2 max-md:top-1 max-md:right-1 w-4 h-4 max-md:w-3 max-md:h-3 bg-theme-red rounded-full flex items-center justify-center">
-                    <span className="text-secondary font-montserrat text-xs font-normal">
+                    <span className="text-secondary font-sans text-xs font-normal">
                       .
                     </span>
                   </div>

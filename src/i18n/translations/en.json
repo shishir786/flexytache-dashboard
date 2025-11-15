@@ -218,7 +218,9 @@
     "buttons": {
       "configurePointsPrices": "Configure Points Prices",
       "transactions": "Transactions",
-      "payouts": "Payouts"
+      "payouts": "Payouts",
+      "gateway": "All Gateway Transaction",
+      "exportGateway": "Export XLSX"
     },
     "filters": {
       "date": "Date"
@@ -276,7 +278,13 @@
       "headers": {
         "no": "No",
         "name": "Name",
-        "type": "Type",
+        "payableName": "Payable Name",
+        "payableEmail": "Payable Email",
+        "paymentIntent": "Payment Intent",
+        "description": "Description",
+        "method": "Method",
+        "status": "Status",
+        "country": "Country",
         "amount": "Amount",
         "date": "Date",
         "action": "Action"
@@ -286,6 +294,7 @@
         "pointsPurchase": "Points Purchase"
       },
       "noTransactions": "No transactions to display.",
+      "noGatewayTransactions": "No gateway transactions",
       "pagination": {
         "page": "Page",
         "of": "of",
@@ -302,10 +311,26 @@
         "cancel": "Cancel",
         "downloadInvoice": "Download Invoice"
       },
+      "gatewayModal": {
+        "title": "Gateway Transaction",
+        "sessionId": "Session ID",
+        "paymentIntent": "Payment Intent",
+        "payableName": "Name",
+        "payableEmail": "Email",
+        "amount": "Amount",
+        "method": "Method",
+        "status": "Status",
+        "country": "Country",
+        "date": "Date",
+        "close": "Close"
+      },
       "messages": {
         "preparingInvoice": "Preparing invoice...",
         "invoiceDownloaded": "Invoice downloaded",
-        "downloadFailed": "Failed to download invoice"
+        "downloadFailed": "Failed to download invoice",
+        "preparingExport": "Preparing export...",
+        "exportDownloaded": "Export downloaded",
+        "exportFailed": "Export failed"
       }
     }
   },

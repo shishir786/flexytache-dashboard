@@ -187,7 +187,9 @@
     "buttons": {
       "configurePointsPrices": "Configurer Prix des Points",
       "transactions": "Transactions",
-      "payouts": "Paiements"
+      "payouts": "Paiements",
+      "gateway": "Toutes les transactions de passerelle",
+      "exportGateway": "Exporter XLSX"
     },
     "filters": {
       "date": "Date"
@@ -244,7 +246,13 @@
       "headers": {
         "no": "N°",
         "name": "Nom",
-        "type": "Type",
+        "payableName": "Nom",
+        "payableEmail": "E-mail",
+        "paymentIntent": "ID PaymentIntent",
+        "description": "Description",
+        "method": "Méthode",
+        "status": "Statut",
+        "country": "Pays",
         "amount": "Montant",
         "date": "Date",
         "action": "Action"
@@ -254,6 +262,7 @@
         "pointsPurchase": "Achat de Points"
       },
       "noTransactions": "Aucune transaction à afficher.",
+      "noGatewayTransactions": "Aucune transaction de passerelle",
       "pagination": {
         "page": "Page",
         "of": "de",
@@ -270,10 +279,26 @@
         "cancel": "Annuler",
         "downloadInvoice": "Télécharger Facture"
       },
+      "gatewayModal": {
+        "title": "Transaction passerelle",
+        "sessionId": "ID de session",
+        "paymentIntent": "Payment Intent",
+        "payableName": "Nom",
+        "payableEmail": "E-mail",
+        "amount": "Montant",
+        "method": "Méthode",
+        "status": "Statut",
+        "country": "Pays",
+        "date": "Date",
+        "close": "Fermer"
+      },
       "messages": {
         "preparingInvoice": "Préparation de la facture...",
         "invoiceDownloaded": "Facture téléchargée",
-        "downloadFailed": "Échec du téléchargement de la facture"
+        "downloadFailed": "Échec du téléchargement de la facture",
+        "preparingExport": "Préparation de l'export...",
+        "exportDownloaded": "Export téléchargé",
+        "exportFailed": "Échec de l'export"
       }
     }
   },
