@@ -71,9 +71,7 @@ const rawBaseQuery = fetchBaseQuery({
         : null;
     const token = cookieToken || lsToken;
     if (token) headers.set("authorization", `Bearer ${token}`);
-    // Allow any response type (JSON, binary blobs like XLS, CSV, etc.).
-    // Individual endpoints can still parse/transform as needed. Using '*/*'
-    // prevents the server from forcing JSON-only responses for exports.
+
     headers.set("Accept", "*/*");
     return headers;
   },
@@ -101,9 +99,6 @@ const rawBaseQuery = fetchBaseQuery({
     if (binaryTypes.some((t) => contentType.includes(t))) {
       return await response.blob();
     }
-
-    // Fallback: if server returned text (CSV, HTML error pages, etc.),
-    // return as text so callers can inspect and show friendly messages.
     return await response.text();
   },
 });
