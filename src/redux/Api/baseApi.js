@@ -2,15 +2,24 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { handleError } from "../../Toast";
 
 const getApiBaseUrl = () => {
+  // 1. Check runtime config (for production deployments)
+  if (typeof window !== "undefined" && window.__APP_CONFIG__?.API_URL) {
+    return window.__APP_CONFIG__.API_URL.replace(/\/+$/, "");
+  }
+
+  // 2. Check environment variable
   const envBase = (import.meta?.env?.VITE_API_URL || "").toString().trim();
   if (envBase) return envBase.replace(/\/+$/, "");
+
+  // 3. Fallback to window-based guess
   if (typeof window !== "undefined") {
     const guess = (
       window.__API_BASE__ || `${window.location.origin}/api/v1`
     ).toString();
     return guess.replace(/\/+$/, "");
   }
-  // Node/SSR fallback: relative path so host can proxy /api/v1
+
+  // 4. Node/SSR fallback: relative path so host can proxy /api/v1
   return "/api/v1";
 };
 
@@ -77,10 +86,31 @@ const rawBaseQuery = fetchBaseQuery({
   },
   responseHandler: async (response) => {
     const contentType = response.headers.get("content-type") || "";
+
     // JSON responses: parse and normalize media URLs
     if (contentType.includes("application/json")) {
-      const json = await response.json();
-      return normalizeMediaUrls(json);
+      const text = await response.text();
+
+      // Validate that we actually got JSON and not HTML
+      if (
+        text.trim().startsWith("<!DOCTYPE") ||
+        text.trim().startsWith("<html")
+      ) {
+        console.error(
+          "Received HTML instead of JSON. Check your API_URL configuration."
+        );
+        throw new Error(
+          "API returned HTML instead of JSON. Please check your backend URL configuration."
+        );
+      }
+
+      try {
+        const json = JSON.parse(text);
+        return normalizeMediaUrls(json);
+      } catch (e) {
+        console.error("Failed to parse JSON response:", e);
+        throw new Error("Invalid JSON response from server");
+      }
     }
 
     // Binary files (Excel, generic octet-stream, PDFs, etc.) should be
@@ -99,7 +129,23 @@ const rawBaseQuery = fetchBaseQuery({
     if (binaryTypes.some((t) => contentType.includes(t))) {
       return await response.blob();
     }
-    return await response.text();
+
+    const text = await response.text();
+
+    // Check if we got HTML when we shouldn't have
+    if (
+      text.trim().startsWith("<!DOCTYPE") ||
+      text.trim().startsWith("<html")
+    ) {
+      console.error(
+        "Received HTML response. Check your API_URL configuration."
+      );
+      throw new Error(
+        "API returned HTML instead of expected response. Please check your backend URL configuration."
+      );
+    }
+
+    return text;
   },
 });
 
