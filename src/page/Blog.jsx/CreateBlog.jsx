@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { message } from "antd";
 import { useCreateBlogMutation } from "../../redux/Api/blogApi";
 import { useTranslation } from "../../i18n";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
 
 const CreateBlog = ({ onCancel }) => {
   const { t } = useTranslation();
@@ -133,10 +135,12 @@ const CreateBlog = ({ onCancel }) => {
           <label className="block font-semibold mb-2">
             {t("createBlog.form.content")}
           </label>
-          <textarea
-            className="w-full border-2 border-[#f3f3f3] rounded px-3 py-2 bg-[#fafbfc] focus:outline-none focus:border-[#6033E4] min-h-[150px]"
+          <ReactQuill
+            className="bg-[#fafbfc] border-2 border-[#f3f3f3] rounded min-h-[150px]"
+            theme="snow"
             value={content}
-            onChange={(e) => setContent(e.target.value)}
+            onChange={setContent}
+            style={{ minHeight: "150px" }}
           />
         </div>
         <div className="flex gap-4 mt-8">

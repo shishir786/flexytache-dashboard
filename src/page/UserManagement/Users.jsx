@@ -79,7 +79,7 @@ const Users = () => {
     setSelectedUser(user);
     setIsModalOpen(true);
   };
-  
+
   const apiRows = Array.isArray(usersResp?.users)
     ? usersResp.users.map((u, idx) => ({
         key: u._id || `${idx}`,
@@ -114,8 +114,16 @@ const Users = () => {
         </div>
       ),
     },
-    { title: t("users.table.phoneNumber"), dataIndex: "phoneNumber", key: "phoneNumber" },
-    { title: t("users.table.joinedDate"), dataIndex: "joinedDate", key: "joinedDate" },
+    {
+      title: t("users.table.phoneNumber"),
+      dataIndex: "phoneNumber",
+      key: "phoneNumber",
+    },
+    {
+      title: t("users.table.joinedDate"),
+      dataIndex: "joinedDate",
+      key: "joinedDate",
+    },
     { title: t("users.table.email"), dataIndex: "email", key: "email" },
     {
       title: t("users.table.action"),
@@ -215,6 +223,7 @@ const Users = () => {
                       // Treat textual exports as CSV by default
                       const blob = new Blob([text], {
                         type: "text/csv;charset=utf-8;",
+                        preview,
                       });
                       const url = URL.createObjectURL(blob);
                       const a = document.createElement("a");
@@ -234,7 +243,9 @@ const Users = () => {
                 disabled={isExportingProviders}
                 className="bg-sky-600 text-white px-3 py-2 rounded hover:opacity-90"
               >
-                {isExportingProviders ? t("users.exporting") : t("users.exportProviders")}
+                {isExportingProviders
+                  ? t("users.exporting")
+                  : t("users.exportProviders")}
               </button>
             )}
 
@@ -304,7 +315,9 @@ const Users = () => {
                 disabled={isExportingUsers}
                 className="bg-sky-600 text-white px-3 py-2 rounded hover:opacity-90"
               >
-                {isExportingUsers ? t("users.exporting") : t("users.exportUsers")}
+                {isExportingUsers
+                  ? t("users.exporting")
+                  : t("users.exportUsers")}
               </button>
             )}
           </div>
