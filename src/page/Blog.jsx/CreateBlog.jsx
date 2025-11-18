@@ -135,13 +135,15 @@ const CreateBlog = ({ onCancel }) => {
           <label className="block font-semibold mb-2">
             {t("createBlog.form.content")}
           </label>
-          <ReactQuill
-            className="bg-[#fafbfc] border-2 border-[#f3f3f3] rounded min-h-[150px]"
-            theme="snow"
-            value={content}
-            onChange={setContent}
-            style={{ minHeight: "150px" }}
-          />
+          <div className="h-[350px] overflow-y-auto">
+            <ReactQuill
+              className="bg-[#fafbfc] border-2 border-[#f3f3f3] rounded min-h-[150px] h-full"
+              theme="snow"
+              value={content}
+              onChange={setContent}
+              style={{ minHeight: "150px", height: "100%" }}
+            />
+          </div>
         </div>
         <div className="flex gap-4 mt-8">
           <button

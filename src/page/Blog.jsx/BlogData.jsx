@@ -280,7 +280,7 @@ const BlogData = () => {
                         {/* Edit Modal */}
                         {editModalOpen && editIdx === realIdx && (
                           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-30">
-                            <div className="bg-white rounded-lg shadow-lg p-8 w-[600px] flex flex-col items-center">
+                            <div className="bg-white rounded-lg shadow-lg p-8 w-[900px] max-w-[98vw] flex flex-col items-center">
                               <div className="w-full mb-4">
                                 <label className="block font-semibold mb-2">
                                   {t("blogData.editModal.blogTitle")}
@@ -315,13 +315,18 @@ const BlogData = () => {
                                 <label className="block font-semibold mb-2">
                                   {t("blogData.editModal.content")}
                                 </label>
-                                <ReactQuill
-                                  className="bg-[#fafbfc] border-2 border-[#ede7f6] rounded min-h-[120px]"
-                                  theme="snow"
-                                  value={editContent}
-                                  onChange={setEditContent}
-                                  style={{ minHeight: "120px" }}
-                                />
+                                <div className="h-[350px] overflow-y-auto">
+                                  <ReactQuill
+                                    className="bg-[#fafbfc] border-2 border-[#ede7f6] rounded min-h-[120px] h-full"
+                                    theme="snow"
+                                    value={editContent}
+                                    onChange={setEditContent}
+                                    style={{
+                                      minHeight: "120px",
+                                      height: "100%",
+                                    }}
+                                  />
+                                </div>
                               </div>
                               <div className="w-full mb-4">
                                 <label className="block font-semibold mb-2">
