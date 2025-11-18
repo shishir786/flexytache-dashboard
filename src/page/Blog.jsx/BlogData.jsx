@@ -176,7 +176,7 @@ const BlogData = () => {
             <tr className="text-xs text-[#6033E4] font-semibold uppercase text-left">
               <th className="py-3 px-2">{t("blogData.table.sId")}</th>
               <th className="py-3 px-2">{t("blogData.table.blog")}</th>
-              <th className="py-3 px-2">{t("blogData.table.excerpt")}</th>
+              <th className="py-3 px-2">{t("blog.shortDetails")}</th>
               <th className="py-3 px-2">{t("blogData.table.uploadDate")}</th>
               <th className="py-3 px-2 text-right">
                 {t("blogData.table.action")}

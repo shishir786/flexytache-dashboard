@@ -117,6 +117,19 @@ const CreateBlog = ({ onCancel }) => {
         </div>
         <div className="mb-6">
           <label className="block font-semibold mb-2">
+            {t("blog.shortDetails")}
+          </label>
+          <input
+            type="text"
+            className="w-full border-2 border-[#f3f3f3] rounded px-3 py-2 bg-[#fafbfc] focus:outline-none focus:border-[#6033E4] text-gray-400"
+            placeholder={t("blog.shortDetailsPlaceholder")}
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            maxLength={140}
+          />
+        </div>
+        <div className="mb-6">
+          <label className="block font-semibold mb-2">
             {t("createBlog.form.uploadCoverImage")}
           </label>
           <div className="flex items-center gap-3">
@@ -133,7 +146,7 @@ const CreateBlog = ({ onCancel }) => {
         </div>
         <div className="mb-6">
           <label className="block font-semibold mb-2">
-            {t("createBlog.form.content")}
+            {t("blog.content")}
           </label>
           <div className="h-[350px] overflow-y-auto">
             <ReactQuill

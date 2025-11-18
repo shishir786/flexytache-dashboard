@@ -74,7 +74,10 @@
   },
   "blog": {
     "title": "Blog",
-    "createBlog": "+ Create Blog"
+    "createBlog": "+ Create Blog",
+    "shortDetails": "Short Details",
+    "shortDetailsPlaceholder": "Enter short details about the blog",
+    "content": "Content"
   },
   "blogData": {
     "table": {
