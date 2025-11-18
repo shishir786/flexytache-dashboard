@@ -8,13 +8,16 @@ import {
 export default function ManagePlansModal({ open, onClose }) {
   // Example state for packs (replace with real logic as needed)
   const [packs, setPacks] = useState([
-    { points: 5, price: 5, bonusPoints: 0 },
-    { points: 100, price: 95, bonusPoints: 15 },
-    { points: 500, price: 450, bonusPoints: 10 },
+    { points: 5, price: 5, bonusPoints: 0, popular: false },
+    { points: 100, price: 95, bonusPoints: 15, popular: false },
+    { points: 500, price: 450, bonusPoints: 10, popular: false },
   ]);
   const [convRate, setConvRate] = useState(1);
   const [currency, setCurrency] = useState("EUR");
-  const { data: pointsConfig } = useGetPointsAdminConfigQuery();
+  const { data: pointsConfig, refetch } = useGetPointsAdminConfigQuery(
+    undefined,
+    { skip: !open }
+  );
   const [updateConfig, { isLoading: saving }] =
     useUpdatePointsAdminConfigMutation();
 
@@ -32,7 +35,13 @@ export default function ManagePlansModal({ open, onClose }) {
   }, [currency]);
 
   useEffect(() => {
-    if (!pointsConfig) return;
+    if (open) {
+      refetch();
+    }
+  }, [open, refetch]);
+
+  useEffect(() => {
+    if (!open || !pointsConfig) return;
     setCurrency(pointsConfig.currency || "EUR");
     setConvRate(
       typeof pointsConfig.pointToEuroRate === "number"
@@ -49,16 +58,18 @@ export default function ManagePlansModal({ open, onClose }) {
           points: p.points ?? 0,
           price: p.cost ?? 0,
           bonusPoints: typeof p.bonusPoints === "number" ? p.bonusPoints : 0,
+          popular: !!p.popular,
         }))
       );
     }
-  }, [pointsConfig]);
+  }, [open, pointsConfig]);
 
   const handleSave = async () => {
     const packages = packs.map((p) => ({
       points: Number(p.points) || 0,
       cost: Number(p.price) || 0,
       bonusPoints: Number(p.bonusPoints) || 0,
+      ...(p.popular ? { popular: true } : {}),
     }));
     const body = {
       pointToEuroRate: Number(convRate) || 0,
@@ -105,6 +116,7 @@ export default function ManagePlansModal({ open, onClose }) {
                 <th>Points</th>
                 <th>Price ({currencySymbol})</th>
                 <th>Bonus Points</th>
+                <th>Popular</th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -160,6 +172,20 @@ export default function ManagePlansModal({ open, onClose }) {
                     />
                   </td>
                   <td>
+                    <input
+                      type="checkbox"
+                      checked={!!pack.popular}
+                      onChange={(e) => {
+                        const checked = e.target.checked;
+                        setPacks((packs) =>
+                          packs.map((p, i) =>
+                            i === idx ? { ...p, popular: checked } : p
+                          )
+                        );
+                      }}
+                    />
+                  </td>
+                  <td>
                     <button
                       className="text-red-500"
                       onClick={() =>
@@ -178,7 +204,7 @@ export default function ManagePlansModal({ open, onClose }) {
             onClick={() =>
               setPacks((packs) => [
                 ...packs,
-                { points: "", price: "", bonusPoints: 0 },
+                { points: "", price: "", bonusPoints: 0, popular: false },
               ])
             }
           >
