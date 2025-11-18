@@ -17,14 +17,14 @@ const BlogData = () => {
   const [editTitle, setEditTitle] = useState("");
   const [editImg, setEditImg] = useState("");
   const [editFile, setEditFile] = useState(null);
-  const [editCategory, setEditCategory] = useState("");
+  const [editExcerpt, setEditExcerpt] = useState("");
   const [editContent, setEditContent] = useState("");
 
   const handleEditClick = (row, idx) => {
     setEditIdx(idx);
     setEditTitle(row.title);
     setEditImg(row.img);
-    setEditCategory(row.category || "");
+    setEditExcerpt(row.excerpt || "");
     setEditContent(row.body || "");
     setEditModalOpen(true);
   };
@@ -45,22 +45,18 @@ const BlogData = () => {
     try {
       if (item?.id) {
         let body;
-        const excerpt = (editContent || "").trim().slice(0, 140);
+        const excerpt = editExcerpt || (editContent || "").trim().slice(0, 140);
         if (editFile) {
           const fd = new FormData();
           fd.append("title", editTitle);
           fd.append("body", editContent || "");
-          // Use excerpt as category value
-          fd.append("category", excerpt);
-          if (excerpt) fd.append("excerpt", excerpt);
+          fd.append("excerpt", excerpt);
           fd.append("image", editFile);
           body = fd;
         } else {
           body = {
             title: editTitle,
             body: editContent || "",
-            // Use excerpt as category value
-            category: excerpt,
             excerpt,
           };
         }
@@ -72,8 +68,6 @@ const BlogData = () => {
               ? {
                   ...it,
                   title: editTitle,
-                  // Reflect new category from excerpt
-                  category: excerpt,
                   body: editContent,
                   excerpt:
                     res?.excerpt &&
@@ -114,9 +108,7 @@ const BlogData = () => {
   const getImgSrc = (p) => {
     if (!p || typeof p !== "string") return "";
     if (/^https?:\/\//i.test(p)) return p;
-    const apiBase =
-      import.meta?.env?.VITE_API_URL ||
-      "https://dalilarehan-backend.onrender.com/api/v1";
+    const apiBase = import.meta?.env?.VITE_API_URL;
     const base = apiBase.replace(/\/$/, "");
     return `${base}${p.startsWith("/") ? p : "/" + p}`;
   };
@@ -295,20 +287,22 @@ const BlogData = () => {
                                   )}
                                 />
                               </div>
+
                               <div className="w-full mb-4">
                                 <label className="block font-semibold mb-2">
-                                  {t("blogData.editModal.category")}
+                                  {t("blog.shortDetails")}
                                 </label>
                                 <input
                                   type="text"
-                                  className="w-full border-2 border-[#ede7f6] rounded px-3 py-2 focus:outline-none focus:border-[#6033E4]"
-                                  value={editCategory}
-                                  onChange={(e) =>
-                                    setEditCategory(e.target.value)
-                                  }
+                                  className="w-full border-2 border-[#f3f3f3] rounded px-3 py-2 bg-[#fafbfc] focus:outline-none focus:border-[#6033E4] text-gray-400"
                                   placeholder={t(
-                                    "blogData.editModal.placeholders.category"
+                                    "blog.shortDetailsPlaceholder"
                                   )}
+                                  value={editExcerpt}
+                                  onChange={(e) =>
+                                    setEditExcerpt(e.target.value)
+                                  }
+                                  maxLength={140}
                                 />
                               </div>
                               <div className="w-full mb-4">
@@ -333,7 +327,7 @@ const BlogData = () => {
                                   {t("blogData.editModal.blogImage")}
                                 </label>
                                 <div
-                                  className="w-full h-32 border-2 border-[#ede7f6] rounded flex flex-col items-center justify-center cursor-pointer bg-gray-50"
+                                  className="w-full h-64 border-2 border-[#ede7f6] rounded flex flex-col items-center justify-center cursor-pointer bg-gray-50"
                                   onClick={() =>
                                     document
                                       .getElementById("edit-blog-img")
@@ -346,7 +340,7 @@ const BlogData = () => {
                                     <img
                                       src={editImg}
                                       alt="Selected"
-                                      className="w-16 h-16 object-cover rounded mb-2"
+                                      className="w-40 h-40 object-cover rounded mb-2"
                                     />
                                   ) : (
                                     <span className="text-gray-400 flex flex-col items-center">

@@ -9,7 +9,7 @@ const CreateBlog = ({ onCancel }) => {
   const { t } = useTranslation();
   const [featured, setFeatured] = useState(false);
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("");
+  const [excerpt, setExcerpt] = useState("");
   const [coverImg, setCoverImg] = useState(null);
   const [content, setContent] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -31,7 +31,6 @@ const CreateBlog = ({ onCancel }) => {
     }
     try {
       setSubmitting(true);
-      const excerpt = content.trim().slice(0, 140);
       let payload;
       if (coverImg) {
         const fd = new FormData();
@@ -39,8 +38,6 @@ const CreateBlog = ({ onCancel }) => {
         fd.append("excerpt", excerpt);
         fd.append("body", content);
         fd.append("featured", String(featured));
-        // Use excerpt as category value per requirement
-        fd.append("category", excerpt);
         fd.append("image", coverImg);
         payload = fd;
       } else {
@@ -49,8 +46,6 @@ const CreateBlog = ({ onCancel }) => {
           excerpt,
           body: content,
           image: "",
-          // Use excerpt as category value per requirement
-          category: excerpt,
           featured,
         };
       }
@@ -61,7 +56,7 @@ const CreateBlog = ({ onCancel }) => {
       // reset form
       setFeatured(false);
       setTitle("");
-      setCategory("");
+      setExcerpt("");
       setCoverImg(null);
       setContent("");
       if (onCancel) onCancel();
@@ -105,26 +100,14 @@ const CreateBlog = ({ onCancel }) => {
         </div>
         <div className="mb-6">
           <label className="block font-semibold mb-2">
-            {t("createBlog.form.category")}
-          </label>
-          <input
-            type="text"
-            className="w-full border-2 border-[#f3f3f3] rounded px-3 py-2 bg-[#fafbfc] focus:outline-none focus:border-[#6033E4] text-gray-400"
-            placeholder={t("createBlog.form.placeholders.category")}
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          />
-        </div>
-        <div className="mb-6">
-          <label className="block font-semibold mb-2">
             {t("blog.shortDetails")}
           </label>
           <input
             type="text"
             className="w-full border-2 border-[#f3f3f3] rounded px-3 py-2 bg-[#fafbfc] focus:outline-none focus:border-[#6033E4] text-gray-400"
             placeholder={t("blog.shortDetailsPlaceholder")}
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
+            value={excerpt}
+            onChange={(e) => setExcerpt(e.target.value)}
             maxLength={140}
           />
         </div>
