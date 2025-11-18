@@ -192,7 +192,7 @@ export default function ManagePlansModal({ open, onClose }) {
                         setPacks((packs) => packs.filter((_, i) => i !== idx))
                       }
                     >
-                      🗑️
+                      ❌
                     </button>
                   </td>
                 </tr>
