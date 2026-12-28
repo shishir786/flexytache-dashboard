@@ -1,3 +1,6 @@
+<img width="1907" height="921" alt="image" src="https://github.com/user-attachments/assets/6454d8d3-cf65-431d-9142-cb359b8d1ca8" />
+
+
 # dalilarehan Dashboard
 
 A modern React dashboard for managing users, notifications, feedback, and more. Built with Vite, Tailwind CSS, Ant Design, and React Router.
